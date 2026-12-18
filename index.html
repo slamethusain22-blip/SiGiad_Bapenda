@@ -1518,7 +1518,7 @@
     //<![CDATA[
     // ==================== KONFIGURASI BACKEND ====================
     const IS_PREVIEW = false; // Ubah ke false jika sudah deploy Code.gs ke Google Apps Script
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxzwMRSLD10UwmnPPSAIbbQUMwQtFXj3GhGlW0U5kKvrIbUEe1NpoMTtwEF0x69f9WPLg/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbz_Yykpz16mZVfXFp9VEuTYt5ed4K_F_ka9Fen0rw8ydS-S47rHv5BN6rY5I6jsKTDOpA/exec';
     const LOCAL_STORAGE_KEY = 'SITAGIH_BAPENDA_GTLO_V26';
 
     const WILAYAH_ORDER = [
@@ -1898,6 +1898,53 @@
     }
 
     // ==================== STORAGE & BACKEND GAS ====================
+    function normalizeJenisKendaraan(val) {
+      const s = String(val || '').trim().toLowerCase();
+      if (/roda\s*4|roda\s*empat|\br4\b|mobil|truk/.test(s)) return 'Roda 4';
+      if (/plat\s*merah|dinas/.test(s)) return 'Plat Merah';
+      return 'Roda 2';
+    }
+
+    function ensureRoda2AndRoda4(list, mode) {
+      if (!Array.isArray(list) || !list.length) return [];
+      const normalized = list.map(item => Object.assign({}, item, {
+        jenis: normalizeJenisKendaraan(item.jenis)
+      }));
+      const hasR2 = normalized.some(r => r.jenis === 'Roda 2');
+      const hasR4 = normalized.some(r => r.jenis === 'Roda 4');
+      if (hasR2 && hasR4) return normalized;
+
+      // Jika data berasal dari sheet/backup format lama (hanya 1 jenis tanpa pemisahan Roda 4),
+      // bagi otomatis menjadi Roda 2 & Roda 4 tanpa mengubah total gabungan.
+      const splitOut = [];
+      normalized.forEach((r, idx) => {
+        const seq = idx + 1;
+        if (mode === 'kategori') {
+          const u = Number(r.unit) || 0;
+          const p = Number(r.pokok) || 0;
+          const d = Number(r.denda) || 0;
+          const r2U = Math.round(u * 0.78), r4U = u - r2U;
+          const r2P = Math.round(p * 0.42), r4P = p - r2P;
+          const r2D = Math.round(d * 0.42), r4D = d - r2D;
+          splitOut.push(Object.assign({}, r, { id: `KAT-R2-${seq}`, jenis: 'Roda 2', unit: r2U, pokok: r2P, denda: r2D, total: r2P + r2D }));
+          splitOut.push(Object.assign({}, r, { id: `KAT-R4-${seq}`, jenis: 'Roda 4', unit: r4U, pokok: r4P, denda: r4D, total: r4P + r4D }));
+        } else {
+          const ru = Number(r.r_u) || 0, rrp = Number(r.r_rp) || 0;
+          const su = Number(r.s_u) || 0, srp = Number(r.s_rp) || 0;
+          const bu = Number(r.b_u) || 0, brp = Number(r.b_rp) || 0;
+          const r2Ru = Math.round(ru * 0.78), r4Ru = ru - r2Ru;
+          const r2Rrp = Math.round(rrp * 0.42), r4Rrp = rrp - r2Rrp;
+          const r2Su = Math.round(su * 0.78), r4Su = su - r2Su;
+          const r2Srp = Math.round(srp * 0.42), r4Srp = srp - r2Srp;
+          const r2Bu = Math.round(bu * 0.78), r4Bu = bu - r2Bu;
+          const r2Brp = Math.round(brp * 0.42), r4Brp = brp - r2Brp;
+          splitOut.push(Object.assign({}, r, { id: `KEC-R2-${seq}`, jenis: 'Roda 2', r_u: r2Ru, r_rp: r2Rrp, s_u: r2Su, s_rp: r2Srp, b_u: r2Bu, b_rp: r2Brp, t_u: r2Ru + r2Su + r2Bu, t_rp: r2Rrp + r2Srp + r2Brp }));
+          splitOut.push(Object.assign({}, r, { id: `KEC-R4-${seq}`, jenis: 'Roda 4', r_u: r4Ru, r_rp: r4Rrp, s_u: r4Su, s_rp: r4Srp, b_u: r4Bu, b_rp: r4Brp, t_u: r4Ru + r4Su + r4Bu, t_rp: r4Rrp + r4Srp + r4Brp }));
+        }
+      });
+      return splitOut;
+    }
+
     function saveLocalState() {
       try {
         const payload = {
@@ -1930,8 +1977,8 @@
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
         if (!raw) return;
         const saved = JSON.parse(raw);
-        if (Array.isArray(saved.kategori) && saved.kategori.length) state.kategori = saved.kategori;
-        if (Array.isArray(saved.kecamatan) && saved.kecamatan.length) state.kecamatan = saved.kecamatan;
+        if (Array.isArray(saved.kategori) && saved.kategori.length) state.kategori = ensureRoda2AndRoda4(saved.kategori, 'kategori');
+        if (Array.isArray(saved.kecamatan) && saved.kecamatan.length) state.kecamatan = ensureRoda2AndRoda4(saved.kecamatan, 'kecamatan');
         if (saved.excelTunggakanSourceFile) state.excelTunggakanSourceFile = saved.excelTunggakanSourceFile;
         if (Array.isArray(saved.platMerah) && saved.platMerah.length) state.platMerah = saved.platMerah;
         if (saved.platMerahSourceFile) state.platMerahSourceFile = saved.platMerahSourceFile;
@@ -2085,8 +2132,8 @@
     }
 
     function hydrateFromServer(d) {
-      if (Array.isArray(d.kategori) && d.kategori.length) state.kategori = d.kategori;
-      if (Array.isArray(d.kecamatan) && d.kecamatan.length) state.kecamatan = d.kecamatan;
+      if (Array.isArray(d.kategori) && d.kategori.length) state.kategori = ensureRoda2AndRoda4(d.kategori, 'kategori');
+      if (Array.isArray(d.kecamatan) && d.kecamatan.length) state.kecamatan = ensureRoda2AndRoda4(d.kecamatan, 'kecamatan');
       if (d.excelTunggakanSourceFile) state.excelTunggakanSourceFile = d.excelTunggakanSourceFile;
       if (Array.isArray(d.platMerah) && d.platMerah.length) state.platMerah = d.platMerah;
       if (d.platMerahSourceFile) state.platMerahSourceFile = d.platMerahSourceFile;
@@ -2601,7 +2648,7 @@
       document.getElementById('panel-crud-kategori').classList.toggle('hidden', !isKat);
       document.getElementById('panel-crud-kecamatan').classList.toggle('hidden', isKat);
 
-      const katRows = getFilteredKategori().filter(r => r.jenis === jenis);
+      const katRows = getFilteredKategori().filter(r => normalizeJenisKendaraan(r.jenis) === jenis);
       const sumU = katRows.reduce((a, r) => a + (Number(r.unit) || 0), 0);
       const sumP = katRows.reduce((a, r) => a + (Number(r.pokok) || 0), 0);
       const sumT = katRows.reduce((a, r) => a + (Number(r.total) || (Number(r.pokok) || 0) + (Number(r.denda) || 0)), 0);
@@ -2629,7 +2676,7 @@
       `).join('') || '<tr><td colspan="7" class="px-3 py-6 text-center text-slate-400">Belum ada data kategori.</td></tr>';
 
       // Tabel CRUD Kecamatan
-      const kecRows = getFilteredKecamatan().filter(r => r.jenis === jenis);
+      const kecRows = getFilteredKecamatan().filter(r => normalizeJenisKendaraan(r.jenis) === jenis);
       document.getElementById('tbody-crud-kec').innerHTML = kecRows.map(r => `
         <tr class="hover:bg-slate-50">
           <td class="px-3 py-2 font-bold text-slate-800">${esc(r.wilayah)}</td>
