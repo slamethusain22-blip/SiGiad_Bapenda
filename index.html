@@ -1518,7 +1518,7 @@
     //<![CDATA[
     // ==================== KONFIGURASI BACKEND ====================
     const IS_PREVIEW = false; // Ubah ke false jika sudah deploy Code.gs ke Google Apps Script
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbz_Yykpz16mZVfXFp9VEuTYt5ed4K_F_ka9Fen0rw8ydS-S47rHv5BN6rY5I6jsKTDOpA/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzYtDUvbd5Gc9CHeIQwrj8CnIq6SHNcfCI_TrKSZ8qCN0iYMZhwpg3kJvW90fXJUPw6/exec';
     const LOCAL_STORAGE_KEY = 'SITAGIH_BAPENDA_GTLO_V26';
 
     const WILAYAH_ORDER = [
@@ -2024,18 +2024,40 @@
     }
 
     async function gasCall(action, payload = {}) {
-      if (IS_PREVIEW || !GAS_URL || GAS_URL.includes('PASTE_URL')) {
+      const cleanUrl = String(GAS_URL || '').trim();
+      if (IS_PREVIEW || !cleanUrl || cleanUrl.includes('PASTE_URL')) {
         return { success: true, preview: true };
       }
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(cleanUrl)) {
+        return {
+          success: false,
+          message: 'Format GAS_URL tidak valid. Pastikan memakai URL Web App yang berakhiran /exec (bukan /dev).'
+        };
+      }
       try {
-        const res = await fetch(GAS_URL, {
+        const res = await fetch(cleanUrl, {
           method: 'POST',
+          mode: 'cors',
+          redirect: 'follow',
+          credentials: 'omit',
+          cache: 'no-store',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(Object.assign({ action }, payload))
         });
-        return await res.json();
+        const rawText = await res.text();
+        try {
+          return JSON.parse(rawText);
+        } catch (parseErr) {
+          return {
+            success: false,
+            message: 'Server GAS tidak mengembalikan JSON. Pastikan Deployment Web App diatur "Jalankan sebagai: Saya" dan "Yang memiliki akses: Siapa saja (Anyone)".'
+          };
+        }
       } catch (err) {
-        return { success: false, message: err.message };
+        return {
+          success: false,
+          message: 'Gagal terhubung ke Server GAS (Failed to fetch). Pastikan di Apps Script sudah Deploy Versi Baru dengan akses "Siapa saja (Anyone)", URL berakhiran /exec, dan fungsi setupDatabase() sudah dijalankan.'
+        };
       }
     }
 
@@ -4272,6 +4294,64 @@
       return out;
     }
 
+    function buildPadPdfReportRows() {
+      const rows = state.realisasiPad || [];
+      const totTarget = rows.reduce((a, r) => a + (Number(r.target) || 0), 0);
+      const totReal = rows.reduce((a, r) => a + (Number(r.realisasi) || 0), 0);
+      const totSisa = totReal - totTarget;
+
+      const pajakRows = rows.slice(0, 7);
+      const pTarget = pajakRows.reduce((a, r) => a + (Number(r.target) || 0), 0);
+      const pReal = pajakRows.reduce((a, r) => a + (Number(r.realisasi) || 0), 0);
+      const pSisa = pReal - pTarget;
+
+      const out = [
+        {
+          no: '',
+          uraian: 'PAD (TOTAL PENDAPATAN ASLI DAERAH)',
+          target: totTarget,
+          realisasi: totReal,
+          pct: totTarget > 0 ? (totReal / totTarget) * 100 : 0,
+          sisa: totSisa,
+          pctSisa: totTarget > 0 ? (totSisa / totTarget) * 100 : 0,
+          isTotal: true,
+          isSectionHeader: false,
+          isRomanGroup: false
+        },
+        {
+          no: 'I',
+          uraian: 'Pajak Daerah',
+          target: pTarget,
+          realisasi: pReal,
+          pct: pTarget > 0 ? (pReal / pTarget) * 100 : 0,
+          sisa: pSisa,
+          pctSisa: pTarget > 0 ? (pSisa / pTarget) * 100 : 0,
+          isTotal: false,
+          isSectionHeader: true,
+          isRomanGroup: false
+        }
+      ];
+
+      const romanGroups = { 7: 'II', 8: 'III', 9: 'IV' };
+      rows.forEach((r, idx) => {
+        const sisa = r.realisasi - r.target;
+        const isRoman = Object.prototype.hasOwnProperty.call(romanGroups, idx);
+        out.push({
+          no: isRoman ? romanGroups[idx] : (idx + 1),
+          uraian: r.uraian,
+          target: r.target,
+          realisasi: r.realisasi,
+          pct: r.target > 0 ? (r.realisasi / r.target) * 100 : 0,
+          sisa,
+          pctSisa: r.target > 0 ? (sisa / r.target) * 100 : 0,
+          isTotal: false,
+          isSectionHeader: false,
+          isRomanGroup: isRoman
+        });
+      });
+      return out;
+    }
+
     function exportPDF(scope = 'all') {
       if (!window.jspdf || !window.jspdf.jsPDF) {
         showToast('Library jsPDF belum termuat.', 'error');
@@ -4348,20 +4428,57 @@
       }
 
       if (scope === 'all' || scope === 'pad') {
-        const padRep = buildPadReportRows();
+        const padRep = buildPadPdfReportRows();
         const body = padRep.map(r => [r.no, r.uraian, fmtRp(r.target), fmtRp(r.realisasi), fmtPct(r.pct), fmtRp(r.sisa), fmtPct(r.pctSisa)]);
-        addSection('REKAPITULASI REALISASI PAD (TARGET VS REALISASI)', ['No', 'Uraian / Jenis PAD', 'Target (Rp)', 'Realisasi (Rp)', '%', 'Sisa / Lebih Target (Rp)', '% Sisa / Lebih'], body, data => {
+        addSection('REKAPITULASI REALISASI PAD (TARGET VS REALISASI)', ['No', 'Jenis Pajak / Uraian PAD', 'Target (Rp)', 'Realisasi (Rp)', '%', 'Sisa / Lebih Target (Rp)', '% Sisa / Lebih'], body, data => {
+          data.cell.styles.lineWidth = 0.4;
+          data.cell.styles.lineColor = [148, 163, 184];
+
+          if (data.section === 'head') {
+            if (data.column.index === 0) data.cell.styles.halign = 'center';
+            if (data.column.index >= 2) data.cell.styles.halign = 'right';
+            return;
+          }
+
           if (data.section === 'body') {
             const rowObj = padRep[data.row.index];
-            if (rowObj && rowObj.isTotal) {
-              data.cell.styles.fillColor = [219, 234, 254];
+            if (data.column.index === 0) data.cell.styles.halign = 'center';
+            if (data.column.index >= 2) data.cell.styles.halign = 'right';
+
+            if (!rowObj) return;
+
+            // Pewarnaan latar baris: Total PAD & angka Romawi (I, II, III, IV) berwarna biru muda, rincian no 1 s.d 7 berwarna putih
+            if (rowObj.isTotal) {
+              data.cell.styles.fillColor = [191, 219, 254];
               data.cell.styles.fontStyle = 'bold';
               data.cell.styles.textColor = [14, 42, 99];
-            } else if (rowObj && rowObj.isSubtotal) {
-              data.cell.styles.fillColor = [241, 245, 249];
+            } else if (rowObj.isSectionHeader || rowObj.isRomanGroup) {
+              data.cell.styles.fillColor = [219, 234, 254];
               data.cell.styles.fontStyle = 'bold';
+              data.cell.styles.textColor = [15, 23, 42];
+            } else {
+              data.cell.styles.fillColor = [255, 255, 255];
+              data.cell.styles.textColor = [15, 23, 42];
             }
-            if (data.column.index >= 2) data.cell.styles.halign = 'right';
+
+            // Pewarnaan angka persentase & sisa/lebih target
+            if (data.column.index === 4) {
+              data.cell.styles.fontStyle = 'bold';
+              if (rowObj.isTotal) {
+                data.cell.styles.textColor = [29, 78, 216]; // Biru untuk Total %
+              } else if (rowObj.pct >= 100) {
+                data.cell.styles.textColor = [21, 128, 61]; // Hijau mencapai target
+              } else {
+                data.cell.styles.textColor = [185, 28, 28]; // Merah belum mencapai target
+              }
+            } else if (data.column.index === 5 || data.column.index === 6) {
+              data.cell.styles.fontStyle = 'bold';
+              if (rowObj.sisa >= 0) {
+                data.cell.styles.textColor = [21, 128, 61]; // Hijau surplus / mencapai target
+              } else {
+                data.cell.styles.textColor = [185, 28, 28]; // Merah minus / kurang target
+              }
+            }
           }
         });
       }
