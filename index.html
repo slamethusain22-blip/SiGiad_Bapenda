@@ -52,7 +52,7 @@
 <body class="min-h-screen antialiased">
 
   <!-- ==================== 1. HALAMAN LOGIN ==================== -->
-  <div id="login-screen" class="login-bg min-h-screen flex items-center justify-center p-4">
+  <div id="login-screen" class="hidden login-bg min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
       <div class="sidebar-navy px-6 py-7 text-center text-white relative">
         <div class="mx-auto w-24 h-24 rounded-2xl bg-slate-950/60 border border-white/20 flex items-center justify-center p-2 mb-3 shadow-lg overflow-hidden">
@@ -119,6 +119,12 @@
           <i data-lucide="log-in" class="w-4 h-4"></i>
           <span>Masuk ke SIGIAD</span>
         </button>
+
+        <button type="button" onclick="closeLoginScreen()"
+                class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Kembali ke Ringkasan Eksekutif</span>
+        </button>
       </form>
 
       <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 text-center text-[11px] font-semibold text-slate-500">
@@ -128,13 +134,13 @@
   </div>
 
   <!-- ==================== 2. APLIKASI UTAMA ==================== -->
-  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row">
 
     <!-- Overlay Mobile Sidebar -->
     <div id="mobile-overlay" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-900/60 z-40 lg:hidden"></div>
 
     <!-- SIDEBAR NAVIGASI -->
-    <aside id="sidebar" class="sidebar-navy fixed lg:sticky top-0 left-0 z-50 h-screen w-64 text-white flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <aside id="sidebar" class="sidebar-navy hidden fixed lg:sticky top-0 left-0 z-50 h-screen w-64 text-white flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div class="px-4 py-5 border-b border-white/10 text-center">
         <div class="mx-auto w-20 h-20 rounded-2xl bg-slate-950/60 border border-white/20 flex items-center justify-center p-1.5 mb-2 shadow-md overflow-hidden">
           <img src="bapenda.jpg" alt="Logo BAPENDA Provinsi Gorontalo"
@@ -281,9 +287,37 @@
       <header class="bg-white border-b-4 border-amber-400 px-4 lg:px-6 py-3.5 sticky top-0 z-30 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+            <button id="btn-mobile-menu" onclick="toggleMobileSidebar(true)" class="hidden lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
+            <!-- Logo Header Mode Publik (tampil saat sidebar disembunyikan sebelum login) -->
+            <div id="hdr-guest-logo" class="flex w-11 h-11 rounded-xl bg-[#0E2A63] border border-slate-200 items-center justify-center p-1 shadow-sm overflow-hidden shrink-0">
+              <img src="bapenda.jpg" alt="Logo BAPENDA Provinsi Gorontalo"
+                   class="app-logo-img w-full h-full object-contain"
+                   onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');"
+                   onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <svg viewBox="0 0 120 120" class="app-logo-svg hidden w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="40" r="24" stroke="#FFFFFF" stroke-width="11"/>
+                <circle cx="60" cy="40" r="24" stroke="#1E3A8A" stroke-width="7"/>
+                <circle cx="38" cy="74" r="24" stroke="#FFFFFF" stroke-width="11"/>
+                <circle cx="38" cy="74" r="24" stroke="#0B8A42" stroke-width="7"/>
+                <circle cx="82" cy="74" r="24" stroke="#FFFFFF" stroke-width="11"/>
+                <circle cx="82" cy="74" r="24" stroke="#C79A1A" stroke-width="7"/>
+                <path d="M40 53 A24 24 0 0 1 60 16" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+                <path d="M40 53 A24 24 0 0 1 60 16" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                <path d="M60 28 L76 60 L66 57 C66 76 58 92 46 102 C53 88 55 74 54 57 L44 60 Z"
+                      fill="url(#karawoGradHdr)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M60 36 L60 88 M54 50 L66 50 M56 64 L64 64 M54 76 L62 76"
+                      stroke="#FDE047" stroke-width="1.4" stroke-dasharray="2 2"/>
+                <defs>
+                  <linearGradient id="karawoGradHdr" x1="44" y1="28" x2="76" y2="102" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F59E0B"/>
+                    <stop offset="50%" stop-color="#1E3A8A"/>
+                    <stop offset="100%" stop-color="#D97706"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-[#0E2A63] leading-tight">DASHBOARD SIGIAD</h2>
               <div class="flex flex-wrap items-center gap-2 mt-0.5">
@@ -344,7 +378,7 @@
             <!-- Filter Wilayah -->
             <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
               <i data-lucide="map-pin" class="w-4 h-4 text-slate-500"></i>
-              <select id="filter-wilayah" onchange="renderAll()" class="bg-transparent text-xs font-bold text-slate-800 outline-none cursor-pointer">
+              <select id="filter-wilayah" onchange="onFilterWilayahChange()" class="bg-transparent text-xs font-bold text-slate-800 outline-none cursor-pointer">
                 <option value="ALL">Seluruh Wilayah (6 Kab/Kota)</option>
                 <option value="Kota Gorontalo">Kota Gorontalo</option>
                 <option value="Kab. Gorontalo">Kab. Gorontalo</option>
@@ -355,8 +389,15 @@
               </select>
             </div>
 
-            <!-- Akun & Logout -->
-            <div class="flex items-center gap-2.5 pl-2.5 pr-1.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+            <!-- Tombol Login (Mode Publik Ringkasan Eksekutif) -->
+            <button id="btn-hdr-login" type="button" onclick="openLoginScreen()"
+                    class="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0E2A63] hover:bg-[#163B82] text-white text-xs font-extrabold shadow-md shadow-blue-900/20 transition cursor-pointer">
+              <i data-lucide="log-in" class="w-4 h-4 text-amber-300"></i>
+              <span>Masuk ke SIGIAD</span>
+            </button>
+
+            <!-- Akun & Logout (Mode Admin Setelah Login) -->
+            <div id="hdr-user-box" class="hidden items-center gap-2.5 pl-2.5 pr-1.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
               <div class="w-8 h-8 rounded-full bg-[#0E2A63] text-white flex items-center justify-center">
                 <i data-lucide="user" class="w-4 h-4"></i>
               </div>
@@ -388,6 +429,22 @@
 
         <!-- ========== VIEW 1: RINGKASAN EKSEKUTIF ========== -->
         <section id="view-dashboard" class="view-section space-y-5">
+          <!-- Navigasi Cepat Per Wilayah (6 Kab/Kota) + Auto-Slide -->
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+            <div id="exec-wilayah-pills" class="flex flex-wrap items-center gap-1.5"></div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span id="exec-active-wil-badge" class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[11px] font-extrabold text-[#0E2A63]">
+                Provinsi (6 Kab/Kota)
+              </span>
+              <button type="button" id="btn-exec-autoplay" onclick="toggleExecAutoPlay()"
+                      title="Putar otomatis tampilan seluruh 6 Kab/Kota secara bergantian"
+                      class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer">
+                <i id="icon-exec-autoplay" data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span id="lbl-exec-autoplay">Auto-Slide</span>
+              </button>
+            </div>
+          </div>
+
           <!-- 4 Kartu KPI Utama -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -424,45 +481,116 @@
             </div>
           </div>
 
-          <!-- 2 Grafik Utama -->
+          <!-- 2 Grafik Utama (Otomatis Mengikuti Wilayah Aktif) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
               <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex items-center gap-2">
-                <i data-lucide="pie-chart" class="w-4 h-4 text-amber-300"></i>
-                <span>Komposisi Kategori Tunggakan (Unit)</span>
+                <i data-lucide="pie-chart" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                <span id="exec-kat-title">Komposisi Kategori Tunggakan (Unit)</span>
               </div>
               <div class="p-4 h-72"><canvas id="chart-exec-kat"></canvas></div>
             </div>
             <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex items-center gap-2">
-                <i data-lucide="bar-chart-2" class="w-4 h-4 text-amber-300"></i>
-                <span>Perbandingan Tunggakan per Kabupaten/Kota (Miliar Rp)</span>
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="bar-chart-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span id="exec-wil-chart-title">Perbandingan Tunggakan per Kabupaten/Kota (Miliar Rp)</span>
+                </span>
+                <div id="exec-wil-chart-mode-wrap" class="hidden items-center gap-1 bg-white/10 p-0.5 rounded-lg text-[10px]">
+                  <button type="button" id="btn-exec-wil-mode-kec" onclick="setExecWilChartMode('kecamatan')"
+                          class="px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition cursor-pointer">Kecamatan</button>
+                  <button type="button" id="btn-exec-wil-mode-compare" onclick="setExecWilChartMode('compare')"
+                          class="px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition cursor-pointer">6 Kab/Kota</button>
+                </div>
               </div>
               <div class="p-4 h-72"><canvas id="chart-exec-wil"></canvas></div>
             </div>
           </div>
 
-          <!-- Tabel Wilayah + Perhatian Pimpinan -->
+          <!-- 2 Grafik Dinamis Per Wilayah: Kepatuhan Wajib Pajak & Roda 2 vs Roda 4 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+                  <span id="exec-kp-chart-title">Tingkat Kepatuhan Wajib Pajak (%)</span>
+                </span>
+                <span id="exec-kp-summary-badge" class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-extrabold text-amber-300">0,00%</span>
+              </div>
+              <div class="p-4 h-64 flex-1"><canvas id="chart-exec-kepatuhan"></canvas></div>
+              <div id="exec-kp-footer" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 grid grid-cols-3 gap-2 text-[11px] tabular-nums"></div>
+            </div>
+            <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-cyan-300 shrink-0"></i>
+                  <span id="exec-r2r4-chart-title">Tunggakan Roda 2 vs Roda 4 (Miliar Rp)</span>
+                </span>
+              </div>
+              <div class="p-4 h-64 flex-1"><canvas id="chart-exec-r2r4"></canvas></div>
+              <div id="exec-r2r4-footer" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 grid grid-cols-2 gap-2 text-[11px] tabular-nums"></div>
+            </div>
+          </div>
+
+          <!-- 2 Grafik Realisasi PAD (Agregat Provinsi — Otomatis Sinkron dengan Data Realisasi PAD) -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex items-center justify-between">
-                <span class="flex items-center gap-2"><i data-lucide="table-2" class="w-4 h-4 text-amber-300"></i><span>Rekapitulasi Wilayah (6 Kab/Kota)</span></span>
-                <button onclick="switchView('wilayah')" class="text-[11px] font-bold text-amber-300 hover:underline">Detail →</button>
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span>Grafik Target vs Realisasi PAD</span>
+                  <span id="exec-pad-scope-badge" class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-amber-200">Provinsi</span>
+                </span>
+                <div class="flex items-center gap-1 bg-white/10 p-0.5 rounded-lg text-[10px]">
+                  <button type="button" id="btn-exec-pad-scale-log" onclick="setPadChartScale('log')"
+                          class="px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition">Detail (Log)</button>
+                  <button type="button" id="btn-exec-pad-scale-linear" onclick="setPadChartScale('linear')"
+                          class="px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition">Linear (M)</button>
+                </div>
               </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs">
-                  <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
-                    <tr>
-                      <th class="px-3 py-2.5 text-left">Kabupaten/Kota</th>
-                      <th class="px-3 py-2.5 text-right">Unit</th>
-                      <th class="px-3 py-2.5 text-right">Pokok PKB</th>
-                      <th class="px-3 py-2.5 text-right">Denda</th>
-                      <th class="px-3 py-2.5 text-right">Total</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-exec-wilayah" class="divide-y divide-slate-200 tabular-nums"></tbody>
-                </table>
+              <div class="p-4 h-72"><canvas id="chart-exec-pad-bar"></canvas></div>
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="activity" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+                  <span>Chart Progres Capaian Realisasi PAD (%)</span>
+                </span>
+                <span id="exec-pad-prog-badge" class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-amber-200">Provinsi</span>
               </div>
+              <div class="p-4 h-72"><canvas id="chart-exec-pad-progress"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Tabel Wilayah / Kecamatan + Perhatian Pimpinan -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="table-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span id="exec-tbl-title">Rekapitulasi Wilayah (6 Kab/Kota)</span>
+                </span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btn-exec-tbl-reset" onclick="selectExecWilayah('ALL')"
+          <!-- Tren Rekapitulasi Wilayah / Kecamatan + Perhatian Pimpinan -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="trending-up" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span id="exec-tbl-title">Tren Rekapitulasi Wilayah (6 Kab/Kota)</span>
+                </span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btn-exec-tbl-reset" onclick="selectExecWilayah('ALL')"
+                          class="hidden px-2.5 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold text-amber-300 transition cursor-pointer">← 6 Kab/Kota</button>
+                  <button type="button" onclick="requireAuthOrRun(() => switchView(getSelectedWilayah() === 'ALL' ? 'wilayah' : 'kecamatan'))"
+                          class="text-[11px] font-bold text-amber-300 hover:underline">Detail →</button>
+                </div>
+              </div>
+              <div class="p-4 h-72 flex-1">
+                <canvas id="chart-exec-wil-trend"></canvas>
+              </div>
+              <div id="exec-wil-trend-footer" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] tabular-nums"></div>
             </div>
 
             <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
@@ -482,9 +610,9 @@
                  style="background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 60%, #991B1B 100%);">
               <div class="flex items-center gap-2 font-bold text-sm">
                 <i data-lucide="shield-alert" class="w-4 h-4 text-amber-300"></i>
-                <span>Rekap Tunggakan Kendaraan Dinas (Plat Merah) — KDPLAT 4</span>
+                <span id="exec-pm-title">Rekap Tunggakan Kendaraan Dinas (Plat Merah) — KDPLAT 4</span>
               </div>
-              <button onclick="openDataJenis('Plat Merah')"
+              <button onclick="requireAuthOrRun(() => openDataJenis('Plat Merah'))"
                       class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span>Upload PDF / Kelola Data</span>
@@ -1518,7 +1646,7 @@
     //<![CDATA[
     // ==================== KONFIGURASI BACKEND ====================
     const IS_PREVIEW = false; // Ubah ke false jika sudah deploy Code.gs ke Google Apps Script
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyVXtI22OS8Gw4nMVFSv2NCOX5YlvOUEXtq4TEgUuLEbuGftNqXCkmttbg5CNh4EkJ3cw/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRjOyxizxZB27fy6WBHCqNektNv72qVhJHiTs6NR4JewZjefh4gcSygTqZ8nFuQr4LMg/exec';
     const LOCAL_STORAGE_KEY = 'SITAGIH_BAPENDA_GTLO_V26';
 
     const WILAYAH_ORDER = [
@@ -1777,6 +1905,8 @@
     }
 
     const state = {
+      isAuthenticated: false,
+      activeUser: null,
       cutoffTanggal: getTodayIsoDate(),
       kategori: buildInitialKategori(),
       kecamatan: buildInitialKecamatan(),
@@ -1797,13 +1927,16 @@
       activeJenis: 'Roda 2',
       activeDataTab: 'kategori',
       activeRealisasiTab: 'sts',
+      execWilChartMode: 'kecamatan',
       padChartScale: 'log',
       customLogo: ''
     };
 
     const charts = {};
     let confirmCallback = null;
+    let pendingAuthAction = null;
     let padTickerInterval = null;
+    let execAutoPlayInterval = null;
     let cutoffCalYear = new Date().getFullYear();
     let cutoffCalMonth = new Date().getMonth();
 
@@ -2110,6 +2243,68 @@
     }
 
     // ==================== LOGIN & LOGOUT ====================
+    function applyAuthUI() {
+      const authed = Boolean(state.isAuthenticated);
+      const sb = document.getElementById('sidebar');
+      const btnMenu = document.getElementById('btn-mobile-menu');
+      const guestLogo = document.getElementById('hdr-guest-logo');
+      const btnLogin = document.getElementById('btn-hdr-login');
+      const userBox = document.getElementById('hdr-user-box');
+
+      if (sb) {
+        sb.classList.toggle('hidden', !authed);
+        sb.classList.toggle('flex', authed);
+      }
+      if (btnMenu) {
+        btnMenu.classList.toggle('hidden', !authed);
+      }
+      if (guestLogo) {
+        guestLogo.classList.toggle('hidden', authed);
+        guestLogo.classList.toggle('flex', !authed);
+      }
+      if (btnLogin) {
+        btnLogin.classList.toggle('hidden', authed);
+        btnLogin.classList.toggle('flex', !authed);
+      }
+      if (userBox) {
+        userBox.classList.toggle('hidden', !authed);
+        userBox.classList.toggle('flex', authed);
+      }
+      if (!authed) toggleMobileSidebar(false);
+    }
+
+    function openLoginScreen() {
+      closeCutoffCalendar();
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-error').classList.add('hidden');
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        const inp = document.getElementById('login-pass');
+        if (inp) inp.focus();
+      }, 50);
+    }
+
+    function closeLoginScreen() {
+      pendingAuthAction = null;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('login-error').classList.add('hidden');
+      applyAuthUI();
+      renderAll();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function requireAuthOrRun(fn) {
+      if (state.isAuthenticated) {
+        if (typeof fn === 'function') fn();
+      } else {
+        pendingAuthAction = fn;
+        openLoginScreen();
+        showToast('Silakan masuk ke SIGIAD untuk mengelola data.', 'info');
+      }
+    }
+
     function togglePassVisibility() {
       const inp = document.getElementById('login-pass');
       const icon = document.getElementById('pass-eye-icon');
@@ -2173,29 +2368,40 @@
     }
 
     function enterApp(user) {
+      state.isAuthenticated = true;
+      state.activeUser = user || { username: 'bapendaprov', nama: 'Administrator', role: 'Administrator' };
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
       const hdrName = document.getElementById('hdr-user-name');
-      if (hdrName && user && user.username) hdrName.textContent = user.username;
+      if (hdrName && state.activeUser.username) hdrName.textContent = state.activeUser.username;
       const cfgMode = document.getElementById('cfg-mode-lbl');
       if (cfgMode) cfgMode.textContent = IS_PREVIEW ? 'Preview / Penyimpanan Lokal Browser' : 'Online — Google Sheets (GAS)';
 
       // Otomatis baca tanggal berjalan saat login masuk aplikasi
       state.cutoffTanggal = getTodayIsoDate();
       syncCutoffDateUI(state.cutoffTanggal);
+      applyAuthUI();
 
-      switchView('dashboard');
+      const nextFn = pendingAuthAction;
+      pendingAuthAction = null;
+      if (typeof nextFn === 'function') nextFn();
+      else switchView('dashboard');
+
       startPadTickerClock();
       if (window.lucide) lucide.createIcons();
       showToast('Selamat datang di Dashboard SIGIAD BAPENDA Provinsi Gorontalo.', 'success');
     }
 
     function handleLogout() {
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
+      state.isAuthenticated = false;
+      state.activeUser = null;
+      pendingAuthAction = null;
       document.getElementById('login-pass').value = '';
       document.getElementById('login-error').classList.add('hidden');
       closeCutoffCalendar();
+      applyAuthUI();
+      switchView('dashboard');
+      showToast('Anda telah keluar. Menampilkan Ringkasan Eksekutif.', 'info');
     }
 
     // ==================== KALENDER CUT-OFF INTERAKTIF ====================
@@ -2341,6 +2547,9 @@
     }
 
     function switchView(view) {
+      if (!state.isAuthenticated && view !== 'dashboard') {
+        view = 'dashboard';
+      }
       state.activeView = view;
       document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
       const target = document.getElementById(`view-${view}`);
@@ -2355,6 +2564,7 @@
 
       const ticker = document.getElementById('exec-pad-ticker');
       if (ticker) ticker.classList.toggle('hidden', view !== 'dashboard');
+      if (view !== 'dashboard') stopExecAutoPlay();
 
       toggleMobileSidebar(false);
       renderAll();
@@ -2409,10 +2619,34 @@
     function renderExecPadTicker() {
       const track = document.getElementById('exec-pad-ticker-track');
       if (!track) return;
+      const wil = getSelectedWilayah();
       const rows = state.realisasiPad || [];
       const totTarget = rows.reduce((a, r) => a + (Number(r.target) || 0), 0);
       const totReal = rows.reduce((a, r) => a + (Number(r.realisasi) || 0), 0);
       const pct = totTarget > 0 ? (totReal / totTarget) * 100 : 0;
+
+      // Sisipkan sorotan wilayah aktif di awal running teks bila memilih salah satu Kab/Kota
+      let wilTickerHtml = '';
+      if (wil !== 'ALL') {
+        const wKat = (state.kategori || []).filter(r => r.wilayah === wil);
+        const wU = wKat.reduce((a, r) => a + (Number(r.unit) || 0), 0);
+        const wTot = wKat.reduce((a, r) => a + (Number(r.pokok) || 0) + (Number(r.denda) || 0), 0);
+        const wKp = (state.kepatuhan || []).filter(r => r.wilayah === wil);
+        const wSudah = wKp.reduce((a, r) => a + (Number(r.sudah) || 0), 0);
+        const wLama = wKp.reduce((a, r) => a + (Number(r.jmlLama) || (Number(r.sudah) || 0) + (Number(r.belum) || 0)), 0);
+        const wKpPct = wLama > 0 ? (wSudah / wLama) * 100 : 0;
+        const wPm = (state.platMerah || []).filter(r => r.wilayah === wil);
+        const wPmU = wPm.reduce((a, r) => a + (Number(r.r2Unit) || 0) + (Number(r.r4Unit) || 0), 0);
+        wilTickerHtml = `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-extrabold">
+            <span>FOKUS ${esc(wil.toUpperCase())}:</span>
+            <strong class="text-white">${fmtInt(wU)} Unit (${fmtRpShort(wTot)})</strong>
+            <span class="text-emerald-300">• Kepatuhan ${fmtPct(wKpPct)}</span>
+            <span class="text-red-300">• Plat Merah ${fmtInt(wPmU)} Unit</span>
+          </span>
+          <span class="text-blue-400/60">|</span>
+        `;
+      }
 
       const itemsHtml = rows.map(r => {
         const p = r.target > 0 ? (r.realisasi / r.target) * 100 : 0;
@@ -2429,14 +2663,104 @@
           <span>Update Time:</span>
           <span id="exec-pad-ticker-time">${getLiveWitaTimeString()}</span>
         </span>
+        ${wilTickerHtml}
         <span class="inline-flex items-center gap-1.5">
-          <span class="text-amber-300 font-extrabold">TOTAL PAD:</span>
+          <span class="text-amber-300 font-extrabold">TOTAL PAD${wil !== 'ALL' ? ' (PROVINSI)' : ''}:</span>
           <strong class="text-white">${fmtRp(totReal)}</strong>
           <span class="text-emerald-300 font-extrabold">(${fmtPct(pct)} dari Target ${fmtRpShort(totTarget)})</span>
         </span>
         <span class="text-blue-400/60">|</span>
         ${itemsHtml}
       `;
+    }
+
+    // ==================== KONTROL WILAYAH & AUTO-SLIDE RINGKASAN EKSEKUTIF ====================
+    function onFilterWilayahChange() {
+      stopExecAutoPlay();
+      renderAll();
+    }
+
+    function selectExecWilayah(wil, fromAuto = false) {
+      if (!fromAuto) stopExecAutoPlay();
+      const sel = document.getElementById('filter-wilayah');
+      const targetWil = (wil && (wil === 'ALL' || WILAYAH_ORDER.includes(wil))) ? wil : 'ALL';
+      if (sel) sel.value = targetWil;
+      renderAll();
+    }
+
+    function setExecWilChartMode(mode) {
+      state.execWilChartMode = mode === 'compare' ? 'compare' : 'kecamatan';
+      if (state.activeView === 'dashboard') {
+        renderDashboard();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function updateExecAutoPlayBtn() {
+      const btn = document.getElementById('btn-exec-autoplay');
+      const icon = document.getElementById('icon-exec-autoplay');
+      const lbl = document.getElementById('lbl-exec-autoplay');
+      const isPlaying = Boolean(execAutoPlayInterval);
+      if (btn) {
+        btn.className = isPlaying
+          ? 'px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 border border-amber-500 text-[#0E2A63] text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer';
+      }
+      if (icon) icon.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
+      if (lbl) lbl.textContent = isPlaying ? 'Jeda' : 'Auto-Slide';
+    }
+
+    function stopExecAutoPlay() {
+      if (execAutoPlayInterval) {
+        clearInterval(execAutoPlayInterval);
+        execAutoPlayInterval = null;
+        updateExecAutoPlayBtn();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function toggleExecAutoPlay() {
+      if (execAutoPlayInterval) {
+        stopExecAutoPlay();
+        showToast('Auto-Slide wilayah dijeda.', 'info');
+        return;
+      }
+      const seq = ['ALL'].concat(WILAYAH_ORDER);
+      execAutoPlayInterval = setInterval(() => {
+        if (state.activeView !== 'dashboard') {
+          stopExecAutoPlay();
+          return;
+        }
+        const cur = getSelectedWilayah();
+        const curIdx = seq.indexOf(cur);
+        const nextWil = seq[(curIdx + 1) % seq.length];
+        selectExecWilayah(nextWil, true);
+      }, 7000);
+      updateExecAutoPlayBtn();
+      if (window.lucide) lucide.createIcons();
+      showToast('Auto-Slide aktif: berganti wilayah otomatis setiap 7 detik.', 'success');
+    }
+
+    function renderExecWilayahPills(activeWil) {
+      const wrap = document.getElementById('exec-wilayah-pills');
+      if (!wrap) return;
+      const items = [{ value: 'ALL', label: 'Semua (6 Kab/Kota)' }].concat(
+        WILAYAH_ORDER.map(w => ({ value: w, label: w.replace('Kab. ', '') }))
+      );
+      wrap.innerHTML = items.map(it => {
+        const isActive = activeWil === it.value;
+        const cls = isActive
+          ? 'bg-[#0E2A63] text-amber-300 border-[#0E2A63] shadow-sm font-extrabold'
+          : 'bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#0E2A63] border-slate-200 font-bold';
+        return `<button type="button" onclick="selectExecWilayah('${esc(it.value)}')"
+                        class="px-3 py-1.5 rounded-xl border text-[11px] transition cursor-pointer ${cls}">${esc(it.label)}</button>`;
+      }).join('');
+
+      const badge = document.getElementById('exec-active-wil-badge');
+      if (badge) {
+        badge.textContent = activeWil === 'ALL' ? 'Provinsi (6 Kab/Kota)' : `Menampilkan: ${activeWil}`;
+      }
+      updateExecAutoPlayBtn();
     }
 
     // ==================== HELPER FILTER, CHART & RENDER UTAMA ====================
@@ -2484,25 +2808,52 @@
     // ==================== RENDER 1: RINGKASAN EKSEKUTIF ====================
     function renderDashboard() {
       const wil = getSelectedWilayah();
+      renderExecWilayahPills(wil);
+
       const rows = getFilteredKategori();
       const totU = rows.reduce((a, r) => a + (Number(r.unit) || 0), 0);
       const totP = rows.reduce((a, r) => a + (Number(r.pokok) || 0), 0);
       const totD = rows.reduce((a, r) => a + (Number(r.denda) || 0), 0);
       const totAll = totP + totD;
 
-      document.getElementById('kpi-unit').textContent = fmtInt(totU);
-      document.getElementById('kpi-unit-sub').textContent = wil === 'ALL' ? 'Seluruh 6 Kab/Kota' : wil;
-      document.getElementById('kpi-pokok').textContent = fmtRpShort(totP);
-      document.getElementById('kpi-pokok-full').textContent = fmtRp(totP);
-      document.getElementById('kpi-denda').textContent = fmtRpShort(totD);
-      document.getElementById('kpi-denda-full').textContent = fmtRp(totD);
-      document.getElementById('kpi-total').textContent = fmtRpShort(totAll);
-      document.getElementById('kpi-total-full').textContent = fmtRp(totAll);
+      const allProvRows = state.kategori || [];
+      const provTotU = allProvRows.reduce((a, r) => a + (Number(r.unit) || 0), 0);
+      const provTotP = allProvRows.reduce((a, r) => a + (Number(r.pokok) || 0), 0);
+      const provTotD = allProvRows.reduce((a, r) => a + (Number(r.denda) || 0), 0);
+      const provTotAll = provTotP + provTotD;
 
-      // Grafik Komposisi Kategori (sesuai tampilan semula: legend di kanan & label ringkas)
+      // 4 Kartu KPI Utama (dengan persentase kontribusi saat memfilter 1 Kab/Kota)
+      document.getElementById('kpi-unit').textContent = fmtInt(totU);
+      document.getElementById('kpi-unit-sub').textContent = wil === 'ALL'
+        ? 'Seluruh 6 Kab/Kota'
+        : `${wil} • ${fmtPct(provTotU > 0 ? (totU / provTotU) * 100 : 0)} dari Provinsi`;
+      document.getElementById('kpi-pokok').textContent = fmtRpShort(totP);
+      document.getElementById('kpi-pokok-full').textContent = wil === 'ALL'
+        ? fmtRp(totP)
+        : `${fmtRp(totP)} (${fmtPct(provTotP > 0 ? (totP / provTotP) * 100 : 0)})`;
+      document.getElementById('kpi-denda').textContent = fmtRpShort(totD);
+      document.getElementById('kpi-denda-full').textContent = wil === 'ALL'
+        ? fmtRp(totD)
+        : `${fmtRp(totD)} (${fmtPct(provTotD > 0 ? (totD / provTotD) * 100 : 0)})`;
+      document.getElementById('kpi-total').textContent = fmtRpShort(totAll);
+      document.getElementById('kpi-total-full').textContent = wil === 'ALL'
+        ? fmtRp(totAll)
+        : `${fmtRp(totAll)} (${fmtPct(provTotAll > 0 ? (totAll / provTotAll) * 100 : 0)})`;
+
+      // Grafik 1: Komposisi Kategori Tunggakan (otomatis mengikuti wilayah)
+      const katTitle = document.getElementById('exec-kat-title');
+      if (katTitle) {
+        katTitle.textContent = wil === 'ALL'
+          ? 'Komposisi Kategori Tunggakan (Unit)'
+          : `Komposisi Kategori Tunggakan — ${wil}`;
+      }
       const katMap = {};
-      KATEGORI_ORDER.forEach(k => katMap[k] = 0);
-      rows.forEach(r => { katMap[r.kategori] = (katMap[r.kategori] || 0) + (Number(r.unit) || 0); });
+      const katRpMap = {};
+      KATEGORI_ORDER.forEach(k => { katMap[k] = 0; katRpMap[k] = 0; });
+      rows.forEach(r => {
+        katMap[r.kategori] = (katMap[r.kategori] || 0) + (Number(r.unit) || 0);
+        katRpMap[r.kategori] = (katRpMap[r.kategori] || 0) + (Number(r.pokok) || 0) + (Number(r.denda) || 0);
+      });
       const katShortMap = {
         'Ringan (1 s/d 5 Tahun)': 'Ringan',
         'Sedang (> 5 s/d 10 Tahun)': 'Sedang',
@@ -2541,86 +2892,599 @@
             legend: {
               position: 'right',
               labels: { boxWidth: 22, boxHeight: 10, padding: 10, font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const k = katKeys[ctx.dataIndex];
+                  const u = katMap[k] || 0;
+                  const pctU = totU > 0 ? (u / totU) * 100 : 0;
+                  return ` ${fmtInt(u)} unit (${fmtPct(pctU)}) • ${fmtRpShort(katRpMap[k] || 0)}`;
+                }
+              }
             }
           }
         }
       });
 
-      // Rekap Wilayah (sesuai tampilan semula: 1 batang Total Tunggakan warna navy tanpa legend)
+      // Agregat 6 Kab/Kota (untuk perbandingan, ranking, & tabel mode Provinsi)
       const wilAgg = WILAYAH_ORDER.map(w => {
-        const list = state.kategori.filter(r => r.wilayah === w);
+        const list = allProvRows.filter(r => r.wilayah === w);
         const unit = list.reduce((a, r) => a + (Number(r.unit) || 0), 0);
         const pokok = list.reduce((a, r) => a + (Number(r.pokok) || 0), 0);
         const denda = list.reduce((a, r) => a + (Number(r.denda) || 0), 0);
         return { wilayah: w, unit, pokok, denda, total: pokok + denda };
       });
 
-      makeChart('chart-exec-wil', {
-        type: 'bar',
-        data: {
-          labels: wilAgg.map(w => w.wilayah.replace('Kab. ', '')),
-          datasets: [
-            {
+      // Agregat Kecamatan untuk wilayah terpilih (Roda 2 + Roda 4 digabung)
+      const kecAggMap = {};
+      if (wil !== 'ALL') {
+        getFilteredKecamatan().forEach(r => {
+          const k = r.kecamatan;
+          if (!kecAggMap[k]) kecAggMap[k] = { kecamatan: k, r_u: 0, s_u: 0, b_u: 0, t_u: 0, t_rp: 0 };
+          kecAggMap[k].r_u += Number(r.r_u) || 0;
+          kecAggMap[k].s_u += Number(r.s_u) || 0;
+          kecAggMap[k].b_u += Number(r.b_u) || 0;
+          kecAggMap[k].t_u += Number(r.t_u) || 0;
+          kecAggMap[k].t_rp += Number(r.t_rp) || 0;
+        });
+      }
+      const kecAggSorted = Object.values(kecAggMap).sort((a, b) => b.t_rp - a.t_rp);
+
+      // Grafik 2: Perbandingan Wilayah (ALL / Compare) atau Perbandingan Kecamatan (ketika memilih 1 Kab/Kota)
+      const wilChartTitle = document.getElementById('exec-wil-chart-title');
+      const modeWrap = document.getElementById('exec-wil-chart-mode-wrap');
+      const btnModeKec = document.getElementById('btn-exec-wil-mode-kec');
+      const btnModeCmp = document.getElementById('btn-exec-wil-mode-compare');
+
+      if (modeWrap) {
+        modeWrap.classList.toggle('hidden', wil === 'ALL');
+        modeWrap.classList.toggle('flex', wil !== 'ALL');
+      }
+      if (btnModeKec && btnModeCmp) {
+        const isKecMode = state.execWilChartMode !== 'compare';
+        btnModeKec.className = isKecMode
+          ? 'px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition cursor-pointer'
+          : 'px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition cursor-pointer';
+        btnModeCmp.className = !isKecMode
+          ? 'px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition cursor-pointer'
+          : 'px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition cursor-pointer';
+      }
+
+      if (wil !== 'ALL' && state.execWilChartMode !== 'compare' && kecAggSorted.length > 0) {
+        const topKec = kecAggSorted.slice(0, 12);
+        if (wilChartTitle) {
+          wilChartTitle.textContent = kecAggSorted.length > 12
+            ? `Top 12 Kecamatan Tunggakan — ${wil} (Miliar Rp)`
+            : `Tunggakan per Kecamatan — ${wil} (Miliar Rp)`;
+        }
+        makeChart('chart-exec-wil', {
+          type: 'bar',
+          data: {
+            labels: topKec.map(k => k.kecamatan.length > 12 ? k.kecamatan.slice(0, 12) + '..' : k.kecamatan),
+            datasets: [{
+              label: 'Total Tunggakan (Miliar Rp)',
+              data: topKec.map(k => +(k.t_rp / 1e9).toFixed(2)),
+              backgroundColor: topKec.map((_, i) => i === 0 ? '#F59E0B' : '#0E2A63'),
+              borderRadius: 6,
+              maxBarThickness: 42
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0] ? items[0].dataIndex : 0;
+                    return topKec[idx] ? `KEC. ${topKec[idx].kecamatan}` : '';
+                  },
+                  label: ctx => {
+                    const k = topKec[ctx.dataIndex];
+                    return k ? ` Total: ${fmtRp(k.t_rp)} (${fmtInt(k.t_u)} unit)` : '';
+                  },
+                  afterLabel: ctx => {
+                    const k = topKec[ctx.dataIndex];
+                    return k ? ` Ringan: ${fmtInt(k.r_u)} | Sedang: ${fmtInt(k.s_u)} | Berat: ${fmtInt(k.b_u)} unit` : '';
+                  }
+                }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, ticks: { callback: v => v + ' M' } },
+              x: { ticks: { maxRotation: 35, minRotation: 0, autoSkip: false, font: { size: 10 } } }
+            }
+          }
+        });
+      } else {
+        if (wilChartTitle) {
+          wilChartTitle.textContent = wil === 'ALL'
+            ? 'Perbandingan Tunggakan per Kabupaten/Kota (Miliar Rp)'
+            : `Posisi Tunggakan ${wil} vs 6 Kab/Kota (Miliar Rp)`;
+        }
+        makeChart('chart-exec-wil', {
+          type: 'bar',
+          data: {
+            labels: wilAgg.map(w => w.wilayah.replace('Kab. ', '')),
+            datasets: [{
               label: 'Total Tunggakan (Miliar Rp)',
               data: wilAgg.map(w => +(w.total / 1e9).toFixed(2)),
-              backgroundColor: '#0E2A63',
+              backgroundColor: wilAgg.map(w => (wil === 'ALL' || w.wilayah === wil) ? (w.wilayah === wil ? '#F59E0B' : '#0E2A63') : '#CBD5E1'),
               borderRadius: 6,
               maxBarThickness: 58
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (evt, elems) => {
+              if (elems && elems.length > 0) {
+                const picked = wilAgg[elems[0].index];
+                if (picked) selectExecWilayah(picked.wilayah);
+              }
+            },
+            onHover: (evt, elems) => {
+              if (evt && evt.native && evt.native.target) {
+                evt.native.target.style.cursor = elems && elems.length > 0 ? 'pointer' : 'default';
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const w = wilAgg[ctx.dataIndex];
+                    return w ? ` Total: ${fmtRp(w.total)} (${fmtInt(w.unit)} unit)` : '';
+                  },
+                  afterLabel: () => ' Klik batang untuk fokus ke wilayah ini'
+                }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true },
+              x: { ticks: { maxRotation: 0, autoSkip: false } }
+            }
+          }
+        });
+      }
+
+      // Grafik 3 (Baris 2 Kiri): Tingkat Kepatuhan Wajib Pajak (%) — 100% Real per Wilayah
+      const allKp = state.kepatuhan || [];
+      const kpRows = allKp.filter(r => wil === 'ALL' || r.wilayah === wil);
+      const kpSudah = kpRows.reduce((a, r) => a + (Number(r.sudah) || 0), 0);
+      const kpBelum = kpRows.reduce((a, r) => a + (Number(r.belum) || 0), 0);
+      const kpLama = kpRows.reduce((a, r) => a + (Number(r.jmlLama) || (Number(r.sudah) || 0) + (Number(r.belum) || 0)), 0);
+      const kpBaru = kpRows.reduce((a, r) => a + (Number(r.baru) || 0), 0);
+      const kpObyek = kpRows.reduce((a, r) => a + (Number(r.jmlObyek) || ((Number(r.sudah) || 0) + (Number(r.belum) || 0) + (Number(r.baru) || 0))), 0);
+      const kpPctWil = kpLama > 0 ? (kpSudah / kpLama) * 100 : 0;
+
+      const kpTitle = document.getElementById('exec-kp-chart-title');
+      const kpBadge = document.getElementById('exec-kp-summary-badge');
+      if (kpTitle) {
+        kpTitle.textContent = wil === 'ALL'
+          ? 'Tingkat Kepatuhan Wajib Pajak — 6 Kab/Kota (%)'
+          : `Kepatuhan Wajib Pajak — ${wil} vs Provinsi (%)`;
+      }
+      if (kpBadge) {
+        kpBadge.textContent = wil === 'ALL'
+          ? (state.manualTotalKepatuhan || fmtPct(kpPctWil))
+          : fmtPct(kpPctWil);
+      }
+
+      if (wil === 'ALL') {
+        const kpWilLabels = WILAYAH_ORDER.filter(w => allKp.some(r => r.wilayah === w));
+        const usedLabels = kpWilLabels.length ? kpWilLabels : WILAYAH_ORDER;
+        makeChart('chart-exec-kepatuhan', {
+          type: 'bar',
+          data: {
+            labels: usedLabels.map(w => w.replace('Kab. ', '')),
+            datasets: [
+              {
+                label: 'Roda 4 (%)',
+                data: usedLabels.map(w => {
+                  const f = allKp.find(r => r.wilayah === w && r.kategori === 'Roda 4');
+                  return f ? Number(f.kepatuhan) || 0 : 0;
+                }),
+                backgroundColor: '#2563EB',
+                borderRadius: 5
+              },
+              {
+                label: 'Roda 2 (%)',
+                data: usedLabels.map(w => {
+                  const f = allKp.find(r => r.wilayah === w && r.kategori === 'Roda 2');
+                  return f ? Number(f.kepatuhan) || 0 : 0;
+                }),
+                backgroundColor: '#16A34A',
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (evt, elems) => {
+              if (elems && elems.length > 0 && usedLabels[elems[0].index]) {
+                selectExecWilayah(usedLabels[elems[0].index]);
+              }
+            },
+            onHover: (evt, elems) => {
+              if (evt && evt.native && evt.native.target) {
+                evt.native.target.style.cursor = elems && elems.length > 0 ? 'pointer' : 'default';
+              }
+            },
+            scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } }
+          }
+        });
+      } else {
+        const calcProvKatPct = kat => {
+          const list = allKp.filter(r => r.kategori === kat);
+          const s = list.reduce((a, r) => a + (Number(r.sudah) || 0), 0);
+          const l = list.reduce((a, r) => a + (Number(r.jmlLama) || (Number(r.sudah) || 0) + (Number(r.belum) || 0)), 0);
+          return l > 0 ? +((s / l) * 100).toFixed(2) : 0;
+        };
+        const wR4 = kpRows.find(r => r.kategori === 'Roda 4');
+        const wR2 = kpRows.find(r => r.kategori === 'Roda 2');
+        const provR4Pct = calcProvKatPct('Roda 4');
+        const provR2Pct = calcProvKatPct('Roda 2');
+        const provAllSudah = allKp.reduce((a, r) => a + (Number(r.sudah) || 0), 0);
+        const provAllLama = allKp.reduce((a, r) => a + (Number(r.jmlLama) || (Number(r.sudah) || 0) + (Number(r.belum) || 0)), 0);
+        const provAllPct = provAllLama > 0 ? +((provAllSudah / provAllLama) * 100).toFixed(2) : 0;
+
+        makeChart('chart-exec-kepatuhan', {
+          type: 'bar',
+          data: {
+            labels: ['Roda 4', 'Roda 2', 'Gabungan'],
+            datasets: [
+              {
+                label: wil,
+                data: [wR4 ? Number(wR4.kepatuhan) || 0 : 0, wR2 ? Number(wR2.kepatuhan) || 0 : 0, +kpPctWil.toFixed(2)],
+                backgroundColor: '#0E2A63',
+                borderRadius: 6
+              },
+              {
+                label: 'Rata-rata Provinsi',
+                data: [provR4Pct, provR2Pct, provAllPct],
+                backgroundColor: '#94A3B8',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } }
+          }
+        });
+      }
+
+      const kpFooter = document.getElementById('exec-kp-footer');
+      if (kpFooter) {
+        kpFooter.innerHTML = `
+          <div><span class="text-slate-500 block">Sudah Penul</span><strong class="text-emerald-700 text-xs">${fmtInt(kpSudah)}</strong></div>
+          <div><span class="text-slate-500 block">Belum Penul</span><strong class="text-red-700 text-xs">${fmtInt(kpBelum)}</strong></div>
+          <div><span class="text-slate-500 block">Total Obyek (+${fmtInt(kpBaru)} Baru)</span><strong class="text-[#0E2A63] text-xs">${fmtInt(kpObyek)}</strong></div>
+        `;
+      }
+
+      // Grafik 4 (Baris 2 Kanan): Perbandingan Tunggakan Roda 2 vs Roda 4 — 100% Real per Wilayah
+      const r2r4Title = document.getElementById('exec-r2r4-chart-title');
+      if (r2r4Title) {
+        r2r4Title.textContent = wil === 'ALL'
+          ? 'Tunggakan Roda 2 vs Roda 4 — Provinsi (Miliar Rp)'
+          : `Tunggakan Roda 2 vs Roda 4 — ${wil} (Miliar Rp)`;
+      }
+      const r2Rows = rows.filter(r => normalizeJenisKendaraan(r.jenis) === 'Roda 2');
+      const r4Rows = rows.filter(r => normalizeJenisKendaraan(r.jenis) === 'Roda 4');
+      const r2TotU = r2Rows.reduce((a, r) => a + (Number(r.unit) || 0), 0);
+      const r4TotU = r4Rows.reduce((a, r) => a + (Number(r.unit) || 0), 0);
+      const r2TotRp = r2Rows.reduce((a, r) => a + (Number(r.pokok) || 0) + (Number(r.denda) || 0), 0);
+      const r4TotRp = r4Rows.reduce((a, r) => a + (Number(r.pokok) || 0) + (Number(r.denda) || 0), 0);
+
+      const mainKatOrder = [
+        { key: 'Ringan (1 s/d 5 Tahun)', lbl: 'Ringan' },
+        { key: 'Sedang (> 5 s/d 10 Tahun)', lbl: 'Sedang' },
+        { key: 'Berat (> 10 s/d 20 Tahun)', lbl: 'Berat' },
+        { key: 'Kurang dari 1 Tahun (< 1 Thn)', lbl: '< 1 Thn' },
+        { key: 'Belum Jatuh Tempo (< 0 Thn)', lbl: 'Blm JT' }
+      ];
+      makeChart('chart-exec-r2r4', {
+        type: 'bar',
+        data: {
+          labels: mainKatOrder.map(k => k.lbl),
+          datasets: [
+            {
+              label: 'Roda 2 (Miliar Rp)',
+              data: mainKatOrder.map(k => {
+                const s = r2Rows.filter(r => r.kategori === k.key).reduce((a, r) => a + (Number(r.pokok) || 0) + (Number(r.denda) || 0), 0);
+                return +(s / 1e9).toFixed(2);
+              }),
+              backgroundColor: '#F59E0B',
+              borderRadius: 5
+            },
+            {
+              label: 'Roda 4 (Miliar Rp)',
+              data: mainKatOrder.map(k => {
+                const s = r4Rows.filter(r => r.kategori === k.key).reduce((a, r) => a + (Number(r.pokok) || 0) + (Number(r.denda) || 0), 0);
+                return +(s / 1e9).toFixed(2);
+              }),
+              backgroundColor: '#0E2A63',
+              borderRadius: 5
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: ctx => {
-                  const w = wilAgg[ctx.dataIndex];
-                  return w ? ` Total: ${fmtRp(w.total)} (${fmtInt(w.unit)} unit)` : '';
-                }
-              }
-            }
-          },
-          scales: {
-            y: { beginAtZero: true },
-            x: { ticks: { maxRotation: 0, autoSkip: false } }
-          }
+          scales: { y: { beginAtZero: true, ticks: { callback: v => v + ' M' } } }
         }
       });
 
-      const tbodyW = document.getElementById('tbody-exec-wilayah');
-      tbodyW.innerHTML = wilAgg.map(w => `
-        <tr class="hover:bg-slate-50">
-          <td class="px-3 py-2 font-bold text-slate-800">${esc(w.wilayah)}</td>
-          <td class="px-3 py-2 text-right font-semibold">${fmtInt(w.unit)}</td>
-          <td class="px-3 py-2 text-right">${fmtRpShort(w.pokok)}</td>
-          <td class="px-3 py-2 text-right text-amber-700">${fmtRpShort(w.denda)}</td>
-          <td class="px-3 py-2 text-right font-extrabold text-[#0E2A63]">${fmtRpShort(w.total)}</td>
-        </tr>
-      `).join('');
-
-      // Perhatian Pimpinan
-      const altBox = document.getElementById('alerts-container');
-      const styleMap = {
-        success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
-        danger: 'bg-red-50 border-red-200 text-red-900',
-        info: 'bg-blue-50 border-blue-200 text-blue-900'
-      };
-      altBox.innerHTML = state.alerts.map(a => `
-        <div class="p-3 rounded-xl border ${styleMap[a.tipe] || styleMap.info} flex items-start justify-between gap-2">
-          <div>
-            <div class="text-xs font-extrabold">${esc(a.judul)}</div>
-            <div class="text-[11px] opacity-85 mt-0.5 leading-relaxed">${esc(a.deskripsi)}</div>
+      const r2r4Footer = document.getElementById('exec-r2r4-footer');
+      if (r2r4Footer) {
+        r2r4Footer.innerHTML = `
+          <div class="flex items-center justify-between pr-2 border-r border-slate-200">
+            <span class="font-bold text-amber-700">Roda 2</span>
+            <span class="text-right"><strong class="text-slate-800 block">${fmtInt(r2TotU)} unit</strong><span class="text-slate-500">${fmtRpShort(r2TotRp)}</span></span>
           </div>
-          <button onclick="deleteAlert('${esc(a.id)}')" title="Hapus" class="text-slate-400 hover:text-red-600 p-1">
-            <i data-lucide="x" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      `).join('') || '<div class="text-xs text-slate-400 text-center py-6">Belum ada catatan perhatian pimpinan.</div>';
+          <div class="flex items-center justify-between pl-1">
+            <span class="font-bold text-[#0E2A63]">Roda 4</span>
+            <span class="text-right"><strong class="text-slate-800 block">${fmtInt(r4TotU)} unit</strong><span class="text-slate-500">${fmtRpShort(r4TotRp)}</span></span>
+          </div>
+        `;
+      }
 
-      // Ringkasan Plat Merah
+      // Grafik Target vs Realisasi PAD & Progres Capaian PAD (%) — Agregat Provinsi
+      const padScopeBadge = document.getElementById('exec-pad-scope-badge');
+      const padProgBadge = document.getElementById('exec-pad-prog-badge');
+      const padBadgeText = wil === 'ALL' ? 'Provinsi (6 Kab/Kota)' : 'Data Provinsi (Gabungan)';
+      if (padScopeBadge) padScopeBadge.textContent = padBadgeText;
+      if (padProgBadge) padProgBadge.textContent = wil === 'ALL' ? 'Provinsi' : 'Agregat Provinsi';
+      renderPadCharts('chart-exec-pad-bar', 'chart-exec-pad-progress', 'btn-exec-pad-scale-log', 'btn-exec-pad-scale-linear');
+
+      // Tren Rekapitulasi Wilayah: 6 Kab/Kota saat ALL, otomatis berubah ke Tren Kecamatan saat memilih 1 Kab/Kota
+      const tblTitle = document.getElementById('exec-tbl-title');
+      const tblReset = document.getElementById('btn-exec-tbl-reset');
+      const trendFooter = document.getElementById('exec-wil-trend-footer');
+
+      if (wil === 'ALL' || kecAggSorted.length === 0) {
+        if (tblTitle) {
+          tblTitle.textContent = wil === 'ALL'
+            ? 'Tren Rekapitulasi Wilayah (6 Kab/Kota)'
+            : `Tren Rekapitulasi Wilayah — Sorotan ${wil}`;
+        }
+        if (tblReset) tblReset.classList.toggle('hidden', wil === 'ALL');
+
+        makeChart('chart-exec-wil-trend', {
+          type: 'line',
+          data: {
+            labels: wilAgg.map(w => w.wilayah.replace('Kab. ', '')),
+            datasets: [
+              {
+                label: 'Total Tunggakan (Miliar Rp)',
+                data: wilAgg.map(w => +(w.total / 1e9).toFixed(2)),
+                borderColor: '#0E2A63',
+                backgroundColor: 'rgba(14, 42, 99, 0.14)',
+                borderWidth: 2.5,
+                tension: 0.35,
+                fill: true,
+                pointRadius: wilAgg.map(w => w.wilayah === wil ? 6 : 4),
+                pointHoverRadius: 7,
+                pointBackgroundColor: wilAgg.map(w => w.wilayah === wil ? '#F59E0B' : '#0E2A63'),
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                yAxisID: 'y'
+              },
+              {
+                label: 'Jumlah Unit (Ribu)',
+                data: wilAgg.map(w => +(w.unit / 1000).toFixed(2)),
+                borderColor: '#F59E0B',
+                backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                borderWidth: 2.5,
+                borderDash: [5, 4],
+                tension: 0.35,
+                fill: false,
+                pointRadius: wilAgg.map(w => w.wilayah === wil ? 6 : 4),
+                pointHoverRadius: 7,
+                pointBackgroundColor: '#F59E0B',
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            onClick: (evt, elems) => {
+              if (elems && elems.length > 0) {
+                const picked = wilAgg[elems[0].index];
+                if (picked) selectExecWilayah(picked.wilayah);
+              }
+            },
+            onHover: (evt, elems) => {
+              if (evt && evt.native && evt.native.target) {
+                evt.native.target.style.cursor = elems && elems.length > 0 ? 'pointer' : 'default';
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { boxWidth: 16, boxHeight: 8, font: { size: 11, weight: 'bold' } }
+              },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0] ? items[0].dataIndex : 0;
+                    return wilAgg[idx] ? wilAgg[idx].wilayah : '';
+                  },
+                  label: ctx => {
+                    const w = wilAgg[ctx.dataIndex];
+                    if (!w) return '';
+                    if (ctx.datasetIndex === 0) {
+                      const share = provTotAll > 0 ? (w.total / provTotAll) * 100 : 0;
+                      return ` Total: ${fmtRpShort(w.total)} (${fmtPct(share)})`;
+                    }
+                    return ` Unit: ${fmtInt(w.unit)} kendaraan`;
+                  },
+                  afterBody: items => {
+                    const idx = items[0] ? items[0].dataIndex : 0;
+                    const w = wilAgg[idx];
+                    if (!w) return '';
+                    return [
+                      `Pokok PKB: ${fmtRpShort(w.pokok)}`,
+                      `Denda PKB: ${fmtRpShort(w.denda)}`,
+                      'Klik titik wilayah untuk melihat tren kecamatan'
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                type: 'linear',
+                position: 'left',
+                beginAtZero: true,
+                ticks: { callback: v => v + ' M', font: { size: 10 } }
+              },
+              y1: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                grid: { drawOnChartArea: false },
+                ticks: { callback: v => v + ' Rb', font: { size: 10 }, color: '#B45309' }
+              },
+              x: { ticks: { maxRotation: 0, autoSkip: false, font: { size: 11 } } }
+            }
+          }
+        });
+
+        if (trendFooter) {
+          trendFooter.innerHTML = `
+            <div><span class="text-slate-500 block">Total Unit</span><strong class="text-[#0E2A63] text-xs">${fmtInt(provTotU)}</strong></div>
+            <div><span class="text-slate-500 block">Pokok PKB</span><strong class="text-emerald-700 text-xs">${fmtRpShort(provTotP)}</strong></div>
+            <div><span class="text-slate-500 block">Denda PKB</span><strong class="text-amber-700 text-xs">${fmtRpShort(provTotD)}</strong></div>
+            <div><span class="text-slate-500 block">Total Provinsi</span><strong class="text-[#0E2A63] text-xs">${fmtRpShort(provTotAll)}</strong></div>
+          `;
+        }
+      } else {
+        const topKecTrend = kecAggSorted.slice(0, 12);
+        if (tblTitle) {
+          tblTitle.textContent = kecAggSorted.length > 12
+            ? `Tren Rekapitulasi Kecamatan — ${wil} (Top 12)`
+            : `Tren Rekapitulasi Kecamatan — ${wil} (${kecAggSorted.length} Kec)`;
+        }
+        if (tblReset) tblReset.classList.remove('hidden');
+
+        makeChart('chart-exec-wil-trend', {
+          type: 'line',
+          data: {
+            labels: topKecTrend.map(k => k.kecamatan.length > 11 ? k.kecamatan.slice(0, 11) + '..' : k.kecamatan),
+            datasets: [
+              {
+                label: 'Total Tunggakan (Miliar Rp)',
+                data: topKecTrend.map(k => +(k.t_rp / 1e9).toFixed(2)),
+                borderColor: '#0E2A63',
+                backgroundColor: 'rgba(14, 42, 99, 0.14)',
+                borderWidth: 2.5,
+                tension: 0.35,
+                fill: true,
+                pointRadius: topKecTrend.map((_, i) => i === 0 ? 6 : 4),
+                pointHoverRadius: 7,
+                pointBackgroundColor: topKecTrend.map((_, i) => i === 0 ? '#F59E0B' : '#0E2A63'),
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                yAxisID: 'y'
+              },
+              {
+                label: 'Jumlah Unit (Ribu)',
+                data: topKecTrend.map(k => +(k.t_u / 1000).toFixed(2)),
+                borderColor: '#F59E0B',
+                backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                borderWidth: 2.5,
+                borderDash: [5, 4],
+                tension: 0.35,
+                fill: false,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#F59E0B',
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { boxWidth: 16, boxHeight: 8, font: { size: 11, weight: 'bold' } }
+              },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0] ? items[0].dataIndex : 0;
+                    return topKecTrend[idx] ? `KEC. ${topKecTrend[idx].kecamatan}` : '';
+                  },
+                  label: ctx => {
+                    const k = topKecTrend[ctx.dataIndex];
+                    if (!k) return '';
+                    return ctx.datasetIndex === 0
+                      ? ` Total: ${fmtRp(k.t_rp)}`
+                      : ` Total Unit: ${fmtInt(k.t_u)} kendaraan`;
+                  },
+                  afterBody: items => {
+                    const idx = items[0] ? items[0].dataIndex : 0;
+                    const k = topKecTrend[idx];
+                    if (!k) return '';
+                    return [
+                      `Ringan: ${fmtInt(k.r_u)} unit`,
+                      `Sedang: ${fmtInt(k.s_u)} unit`,
+                      `Berat: ${fmtInt(k.b_u)} unit`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                type: 'linear',
+                position: 'left',
+                beginAtZero: true,
+                ticks: { callback: v => v + ' M', font: { size: 10 } }
+              },
+              y1: {
+                type: 'linear',
+                position: 'right',
+                beginAtZero: true,
+                grid: { drawOnChartArea: false },
+                ticks: { callback: v => v + ' Rb', font: { size: 10 }, color: '#B45309' }
+              },
+              x: { ticks: { maxRotation: 35, minRotation: 0, autoSkip: false, font: { size: 10 } } }
+            }
+          }
+        });
+
+        const kSumU = kecAggSorted.reduce((a, k) => a + k.t_u, 0);
+        const kSumRu = kecAggSorted.reduce((a, k) => a + k.r_u, 0);
+        const kSumBu = kecAggSorted.reduce((a, k) => a + k.b_u, 0);
+        const kSumRp = kecAggSorted.reduce((a, k) => a + k.t_rp, 0);
+        if (trendFooter) {
+          trendFooter.innerHTML = `
+            <div><span class="text-slate-500 block">Unit (3 Kat.)</span><strong class="text-[#0E2A63] text-xs">${fmtInt(kSumU)}</strong></div>
+            <div><span class="text-slate-500 block">Ringan</span><strong class="text-blue-700 text-xs">${fmtInt(kSumRu)} unit</strong></div>
+            <div><span class="text-slate-500 block">Berat</span><strong class="text-red-700 text-xs">${fmtInt(kSumBu)} unit</strong></div>
+            <div><span class="text-slate-500 block">Total (${kecAggSorted.length} Kec)</span><strong class="text-[#0E2A63] text-xs">${fmtRpShort(kSumRp)}</strong></div>
+          `;
+        }
+      }
+
+      // Ringkasan Plat Merah (mengikuti wilayah terpilih)
       const pmList = state.platMerah.filter(r => wil === 'ALL' || r.wilayah === wil);
       const pmR2 = pmList.reduce((a, r) => a + (Number(r.r2Unit) || 0), 0);
       const pmR4 = pmList.reduce((a, r) => a + (Number(r.r4Unit) || 0), 0);
@@ -2630,14 +3494,65 @@
       const pmTotPkb = pmPkbR2 + pmPkbR4;
       const pmShare = totU > 0 ? (pmTotU / totU) * 100 : 0;
 
+      const pmTitle = document.getElementById('exec-pm-title');
+      if (pmTitle) {
+        pmTitle.textContent = wil === 'ALL'
+          ? 'Rekap Tunggakan Kendaraan Dinas (Plat Merah) — KDPLAT 4'
+          : `Rekap Tunggakan Kendaraan Dinas (Plat Merah) — ${wil}`;
+      }
       document.getElementById('exec-pm-total-unit').textContent = fmtInt(pmTotU);
-      document.getElementById('exec-pm-share').textContent = `${fmtPct(pmShare)} dari total kendaraan belum bayar`;
+      document.getElementById('exec-pm-share').textContent = wil === 'ALL'
+        ? `${fmtPct(pmShare)} dari total kendaraan belum bayar`
+        : `${fmtPct(pmShare)} dari total belum bayar di ${wil}`;
       document.getElementById('exec-pm-r2-unit').textContent = fmtInt(pmR2);
       document.getElementById('exec-pm-r2-pkb').textContent = `Pokok: ${fmtRpShort(pmPkbR2)}`;
       document.getElementById('exec-pm-r4-unit').textContent = fmtInt(pmR4);
       document.getElementById('exec-pm-r4-pkb').textContent = `Pokok: ${fmtRpShort(pmPkbR4)}`;
       document.getElementById('exec-pm-total-pkb').textContent = fmtRpShort(pmTotPkb);
       document.getElementById('exec-pm-total-pkb-full').textContent = fmtRp(pmTotPkb);
+
+      // Perhatian Pimpinan + Auto-Insight Wilayah saat memfilter 1 Kab/Kota
+      const altBox = document.getElementById('alerts-container');
+      const styleMap = {
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        danger: 'bg-red-50 border-red-200 text-red-900',
+        info: 'bg-blue-50 border-blue-200 text-blue-900'
+      };
+      let autoInsightHtml = '';
+      if (wil !== 'ALL') {
+        const sortedRanks = wilAgg.slice().sort((a, b) => b.total - a.total);
+        const rankNum = sortedRanks.findIndex(w => w.wilayah === wil) + 1;
+        const topKecTxt = kecAggSorted.length
+          ? `Kec. ${esc(kecAggSorted[0].kecamatan)} (${fmtRpShort(kecAggSorted[0].t_rp)} / ${fmtInt(kecAggSorted[0].t_u)} unit)`
+          : 'Belum ada data kecamatan';
+        const wR4 = kpRows.find(r => r.kategori === 'Roda 4');
+        const wR2 = kpRows.find(r => r.kategori === 'Roda 2');
+        autoInsightHtml = `
+          <div class="p-3.5 rounded-xl border border-amber-300 bg-amber-50 text-[#0E2A63] space-y-1">
+            <div class="text-xs font-extrabold flex items-center justify-between gap-2">
+              <span>Insight Otomatis: ${esc(wil)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-[#0E2A63] text-amber-300 text-[10px]">Peringkat #${rankNum || '-'} / 6</span>
+            </div>
+            <div class="text-[11px] leading-relaxed text-slate-700">
+              • Tunggakan tertinggi: <strong>${topKecTxt}</strong><br/>
+              • Kepatuhan: <strong>Roda 4 ${fmtPct(wR4 ? wR4.kepatuhan : 0)}</strong> | <strong>Roda 2 ${fmtPct(wR2 ? wR2.kepatuhan : 0)}</strong><br/>
+              • Kendaraan Dinas (Plat Merah): <strong>${fmtInt(pmTotU)} unit</strong> (${fmtRpShort(pmTotPkb)})
+            </div>
+          </div>
+        `;
+      }
+
+      altBox.innerHTML = autoInsightHtml + (state.alerts.map(a => `
+        <div class="p-3 rounded-xl border ${styleMap[a.tipe] || styleMap.info} flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold">${esc(a.judul)}</div>
+            <div class="text-[11px] opacity-85 mt-0.5 leading-relaxed">${esc(a.deskripsi)}</div>
+          </div>
+          ${state.isAuthenticated ? `<button onclick="deleteAlert('${esc(a.id)}')" title="Hapus" class="text-slate-400 hover:text-red-600 p-1">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>` : ''}
+        </div>
+      `).join('') || (!autoInsightHtml ? '<div class="text-xs text-slate-400 text-center py-6">Belum ada catatan perhatian pimpinan.</div>' : ''));
     }
 
     // ==================== RENDER 2: DATA TUNGGAKAN ====================
@@ -3174,44 +4089,16 @@
       document.getElementById('tbody-samsat-rekap').innerHTML = html;
     }
 
-    function renderPadView() {
+    function renderPadCharts(barCanvasId, progressCanvasId, btnLogId, btnLinId) {
       const rows = state.realisasiPad || [];
-      const totTarget = rows.reduce((a, r) => a + (Number(r.target) || 0), 0);
-      const totReal = rows.reduce((a, r) => a + (Number(r.realisasi) || 0), 0);
-      const totSisa = totReal - totTarget;
-      const totPct = totTarget > 0 ? (totReal / totTarget) * 100 : 0;
-      const totSisaPct = totTarget > 0 ? (totSisa / totTarget) * 100 : 0;
-      const tercapai = rows.filter(r => r.target > 0 && r.realisasi >= r.target).length;
-
-      document.getElementById('pad-excel-status').textContent = `Sumber aktif: ${state.realisasiPadSourceFile}`;
-      document.getElementById('pad-kpi-target').textContent = fmtRpShort(totTarget);
-      document.getElementById('pad-kpi-target-full').textContent = fmtRp(totTarget);
-      document.getElementById('pad-kpi-realisasi').textContent = fmtRpShort(totReal);
-      document.getElementById('pad-kpi-realisasi-full').textContent = fmtRp(totReal);
-      document.getElementById('pad-kpi-sisa').textContent = fmtRpShort(totSisa);
-      document.getElementById('pad-kpi-sisa').className = `text-xl font-extrabold tabular-nums mt-1 ${totSisa >= 0 ? 'text-emerald-700' : 'text-red-700'}`;
-      document.getElementById('pad-kpi-sisa-pct').textContent = `${totSisa >= 0 ? '+' : ''}${fmtPct(totSisaPct)}`;
-      document.getElementById('pad-kpi-pct').textContent = fmtPct(totPct);
-      document.getElementById('pad-kpi-bar').style.width = `${Math.min(100, Math.max(0, totPct)).toFixed(1)}%`;
-      document.getElementById('pad-kpi-bar-lbl').textContent = `${tercapai} dari ${rows.length} komponen mencapai target`;
-
-      // Isi dropdown form PAD
-      const selPad = document.getElementById('inp-pad-id');
-      if (selPad) {
-        const prev = selPad.value;
-        selPad.innerHTML = rows.map(r => `<option value="${esc(r.id)}">${esc(r.uraian)}</option>`).join('');
-        if (prev && rows.some(r => r.id === prev)) selPad.value = prev;
-        syncPadSelectedInfo();
-      }
-
       const shortLbl = u => {
         const clean = u.replace(/\(.*?\)/g, '').trim();
         return clean.length > 22 ? clean.slice(0, 22) + '...' : clean;
       };
 
       const isLog = state.padChartScale !== 'linear';
-      const btnLog = document.getElementById('btn-pad-scale-log');
-      const btnLin = document.getElementById('btn-pad-scale-linear');
+      const btnLog = document.getElementById(btnLogId);
+      const btnLin = document.getElementById(btnLinId);
       if (btnLog && btnLin) {
         btnLog.className = isLog
           ? 'px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition'
@@ -3227,7 +4114,7 @@
         return valM;
       };
 
-      makeChart('chart-pad-bar', {
+      makeChart(barCanvasId, {
         type: 'bar',
         data: {
           labels: rows.map(r => shortLbl(r.uraian)),
@@ -3289,7 +4176,7 @@
         }
       });
 
-      makeChart('chart-pad-progress', {
+      makeChart(progressCanvasId, {
         type: 'bar',
         data: {
           labels: rows.map(r => shortLbl(r.uraian)),
@@ -3335,6 +4222,39 @@
           }
         }
       });
+    }
+
+    function renderPadView() {
+      const rows = state.realisasiPad || [];
+      const totTarget = rows.reduce((a, r) => a + (Number(r.target) || 0), 0);
+      const totReal = rows.reduce((a, r) => a + (Number(r.realisasi) || 0), 0);
+      const totSisa = totReal - totTarget;
+      const totPct = totTarget > 0 ? (totReal / totTarget) * 100 : 0;
+      const totSisaPct = totTarget > 0 ? (totSisa / totTarget) * 100 : 0;
+      const tercapai = rows.filter(r => r.target > 0 && r.realisasi >= r.target).length;
+
+      document.getElementById('pad-excel-status').textContent = `Sumber aktif: ${state.realisasiPadSourceFile}`;
+      document.getElementById('pad-kpi-target').textContent = fmtRpShort(totTarget);
+      document.getElementById('pad-kpi-target-full').textContent = fmtRp(totTarget);
+      document.getElementById('pad-kpi-realisasi').textContent = fmtRpShort(totReal);
+      document.getElementById('pad-kpi-realisasi-full').textContent = fmtRp(totReal);
+      document.getElementById('pad-kpi-sisa').textContent = fmtRpShort(totSisa);
+      document.getElementById('pad-kpi-sisa').className = `text-xl font-extrabold tabular-nums mt-1 ${totSisa >= 0 ? 'text-emerald-700' : 'text-red-700'}`;
+      document.getElementById('pad-kpi-sisa-pct').textContent = `${totSisa >= 0 ? '+' : ''}${fmtPct(totSisaPct)}`;
+      document.getElementById('pad-kpi-pct').textContent = fmtPct(totPct);
+      document.getElementById('pad-kpi-bar').style.width = `${Math.min(100, Math.max(0, totPct)).toFixed(1)}%`;
+      document.getElementById('pad-kpi-bar-lbl').textContent = `${tercapai} dari ${rows.length} komponen mencapai target`;
+
+      // Isi dropdown form PAD
+      const selPad = document.getElementById('inp-pad-id');
+      if (selPad) {
+        const prev = selPad.value;
+        selPad.innerHTML = rows.map(r => `<option value="${esc(r.id)}">${esc(r.uraian)}</option>`).join('');
+        if (prev && rows.some(r => r.id === prev)) selPad.value = prev;
+        syncPadSelectedInfo();
+      }
+
+      renderPadCharts('chart-pad-bar', 'chart-pad-progress', 'btn-pad-scale-log', 'btn-pad-scale-linear');
 
       const pajakRows = rows.slice(0, 7);
       const pTarget = pajakRows.reduce((a, r) => a + (Number(r.target) || 0), 0);
@@ -3668,7 +4588,13 @@
 
     function setPadChartScale(mode) {
       state.padChartScale = mode === 'linear' ? 'linear' : 'log';
-      renderPadView();
+      if (state.activeView === 'dashboard') {
+        renderPadCharts('chart-exec-pad-bar', 'chart-exec-pad-progress', 'btn-exec-pad-scale-log', 'btn-exec-pad-scale-linear');
+      } else if (state.activeView === 'realisasi' && state.activeRealisasiTab === 'pad') {
+        renderPadCharts('chart-pad-bar', 'chart-pad-progress', 'btn-pad-scale-log', 'btn-pad-scale-linear');
+      } else {
+        renderAll();
+      }
     }
 
     function savePadRealisasiForm(e) {
@@ -4577,6 +5503,28 @@
       applyCustomLogo();
       state.cutoffTanggal = getTodayIsoDate();
       syncCutoffDateUI(state.cutoffTanggal);
+      applyAuthUI();
+      switchView('dashboard');
+      startPadTickerClock();
+
+      // Sinkronisasi otomatis data terbaru dari Google Sheets saat mode deploy online
+      if (!IS_PREVIEW) {
+        gasCall('getAllData').then(resp => {
+          if (resp && resp.success && resp.data) {
+            hydrateFromServer(resp.data);
+            renderAll();
+          }
+        }).catch(() => {});
+      }
+
+      // Sinkronisasi otomatis lintas tab browser ketika data lokal diubah
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === LOCAL_STORAGE_KEY && ev.newValue) {
+          loadLocalState();
+          applyCustomLogo();
+          renderAll();
+        }
+      });
 
       document.addEventListener('click', function (ev) {
         const wrap = document.getElementById('cutoff-picker-wrap');
