@@ -260,6 +260,11 @@
               <i data-lucide="landmark" class="w-3.5 h-3.5 shrink-0 text-cyan-300"></i>
               <span>Realisasi PAD</span>
             </button>
+            <button onclick="openRealisasiTab('opsen')" data-subnav="rl-opsen"
+                    class="subnav-btn w-full flex items-center gap-2.5 pl-9 pr-3 py-2 text-[11px] text-blue-200 hover:text-white hover:bg-white/10 transition text-left">
+              <i data-lucide="scan-line" class="w-3.5 h-3.5 shrink-0 text-violet-300"></i>
+              <span>Realisasi Opsen Pajak</span>
+            </button>
           </div>
         </div>
 
@@ -562,16 +567,6 @@
             </div>
           </div>
 
-          <!-- Tabel Wilayah / Kecamatan + Perhatian Pimpinan -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
-                  <span id="exec-tbl-title">Rekapitulasi Wilayah (6 Kab/Kota)</span>
-                </span>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="btn-exec-tbl-reset" onclick="selectExecWilayah('ALL')"
           <!-- Tren Rekapitulasi Wilayah / Kecamatan + Perhatian Pimpinan -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
@@ -1191,7 +1186,7 @@
           </div>
         </section>
 
-        <!-- ========== VIEW 7: DATA REALISASI (STS, SAMSAT & PAD) ========== -->
+        <!-- ========== VIEW 7: DATA REALISASI (STS, SAMSAT, PAD & OPSEN PAJAK) ========== -->
         <section id="view-realisasi" class="view-section hidden space-y-5">
           <!-- Navigasi Sub-Tab Data Realisasi -->
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 flex flex-wrap items-center gap-2">
@@ -1206,6 +1201,10 @@
             <button id="tab-rl-pad" onclick="openRealisasiTab('pad')"
                     class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
               <i data-lucide="landmark" class="w-4 h-4"></i><span>Realisasi PAD</span>
+            </button>
+            <button id="tab-rl-opsen" onclick="openRealisasiTab('opsen')"
+                    class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
+              <i data-lucide="scan-line" class="w-4 h-4"></i><span>Realisasi Opsen Pajak</span>
             </button>
           </div>
 
@@ -1512,20 +1511,154 @@
               </div>
             </div>
           </div>
+
+          <!-- PANEL 7D: REALISASI OPSEN PAJAK (SISTEM SCANNER PDF, GRAFIK & KOMPOSISI) -->
+          <div id="panel-rl-opsen" class="hidden space-y-5">
+            <!-- Sistem Scanner PDF Opsen Pajak (Klik atau Drag & Drop) -->
+            <div id="opsen-dropzone"
+                 ondragover="handleOpsenDragOver(event)"
+                 ondragleave="handleOpsenDragLeave(event)"
+                 ondrop="handleOpsenDrop(event)"
+                 class="bg-white rounded-2xl shadow-sm border-2 border-dashed border-violet-300 hover:border-violet-500 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="scan-line" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 text-sm font-extrabold text-[#0E2A63]">
+                    <span>Sistem Scanner PDF — Data Realisasi Opsen Pajak</span>
+                    <span id="opsen-scan-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Tervalidasi 12 Bulan</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">
+                    Tarik &amp; lepaskan (<em>drag &amp; drop</em>) atau klik tombol di samping untuk memindai PDF seperti
+                    <span class="font-semibold">penerimaan-opsen-rekap-*.pdf</span>. Sistem otomatis mengekstrak rincian Opsen PKB &amp; BBNKB (Pokok &amp; Denda), memvalidasi total, serta memperbarui grafik dan komposisi.
+                  </p>
+                  <div id="opsen-pdf-status" class="text-[11px] font-bold text-emerald-700 mt-1">
+                    Sumber aktif: penerimaan-opsen-rekap-2026-20261225-221217.pdf • SELURUH PROVINSI GORONTALO
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <input id="inp-opsen-pdf" type="file" accept=".pdf,application/pdf" class="hidden" onchange="handleUploadOpsenPDF(event)" />
+                <button type="button" onclick="document.getElementById('inp-opsen-pdf').click()"
+                        class="px-4 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-xs font-bold flex items-center gap-2 shadow transition cursor-pointer">
+                  <i data-lucide="scan" class="w-4 h-4"></i><span>Scan / Upload PDF Opsen</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Kartu KPI Utama Opsen Pajak -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Total Opsen PKB</span>
+                  <span id="opsen-kpi-pkb-share" class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-extrabold">0,00%</span>
+                </div>
+                <div id="opsen-kpi-pkb" class="text-xl font-extrabold text-[#0E2A63] tabular-nums mt-1">Rp0</div>
+                <div id="opsen-kpi-pkb-sub" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Pokok: Rp0 • Denda: Rp0</div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Total Opsen BBNKB</span>
+                  <span id="opsen-kpi-bbnkb-share" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">0,00%</span>
+                </div>
+                <div id="opsen-kpi-bbnkb" class="text-xl font-extrabold text-emerald-700 tabular-nums mt-1">Rp0</div>
+                <div id="opsen-kpi-bbnkb-sub" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Pokok: Rp0 • Denda: Rp0</div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Total Denda Opsen</span>
+                  <span id="opsen-kpi-denda-ratio" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-extrabold">0,00%</span>
+                </div>
+                <div id="opsen-kpi-denda" class="text-xl font-extrabold text-amber-700 tabular-nums mt-1">Rp0</div>
+                <div id="opsen-kpi-denda-sub" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">PKB: Rp0 • BBNKB: Rp0</div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-violet-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Grand Total Opsen Pajak</span>
+                  <span id="opsen-kpi-tahun" class="px-2 py-0.5 rounded-md bg-violet-100 text-violet-800 text-[10px] font-extrabold">2026</span>
+                </div>
+                <div id="opsen-kpi-grand" class="text-xl font-extrabold text-violet-800 tabular-nums mt-1">Rp0</div>
+                <div id="opsen-kpi-grand-full" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Rp0</div>
+              </div>
+            </div>
+
+            <!-- Baris Grafik Bulanan & Komposisi Opsen Pajak -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                  <span class="flex items-center gap-2">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-300"></i>
+                    <span id="opsen-bar-title">Grafik Realisasi Bulanan Opsen PKB vs Opsen BBNKB (Miliar Rp)</span>
+                  </span>
+                  <div class="flex items-center gap-1 bg-white/10 p-0.5 rounded-lg text-[10px]">
+                    <button type="button" id="btn-opsen-mode-bar" onclick="setOpsenChartMode('bar')"
+                            class="px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition cursor-pointer">PKB vs BBNKB</button>
+                    <button type="button" id="btn-opsen-mode-trend" onclick="setOpsenChartMode('trend')"
+                            class="px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition cursor-pointer">Tren Total</button>
+                  </div>
+                </div>
+                <div class="p-4 h-72 flex-1"><canvas id="chart-opsen-bar"></canvas></div>
+                <div id="opsen-bar-footer" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] tabular-nums"></div>
+              </div>
+
+              <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex items-center gap-2">
+                  <i data-lucide="pie-chart" class="w-4 h-4 text-violet-300"></i>
+                  <span>Komposisi Realisasi Opsen Pajak</span>
+                </div>
+                <div class="p-4 h-56"><canvas id="chart-opsen-comp"></canvas></div>
+                <div id="opsen-comp-breakdown" class="px-4 pb-4 pt-1 space-y-2.5 text-xs tabular-nums"></div>
+              </div>
+            </div>
+
+            <!-- Tabel Rekapitulasi Bulanan Hasil Scanner -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div>DATA REALISASI OPSEN PAJAK (<span id="opsen-tbl-scope">SELURUH PROVINSI GORONTALO</span>)</div>
+                  <div class="text-[11px] text-amber-300 font-semibold">Rincian Pokok, Denda &amp; Komposisi Bulanan (Januari s.d. Desember)</div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="exportExcel('opsen')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-[11px] font-bold">Excel</button>
+                  <button onclick="exportPDF('opsen')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-[11px] font-bold">PDF</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                    <tr>
+                      <th class="px-3 py-2.5 text-center w-10">No</th>
+                      <th class="px-3 py-2.5 text-left">Bulan</th>
+                      <th class="px-3 py-2.5 text-right">Opsen PKB Pokok</th>
+                      <th class="px-3 py-2.5 text-right">Opsen PKB Denda</th>
+                      <th class="px-3 py-2.5 text-right bg-blue-50/70 text-[#0E2A63]">Jumlah PKB</th>
+                      <th class="px-3 py-2.5 text-right">Opsen BBNKB Pokok</th>
+                      <th class="px-3 py-2.5 text-right">Opsen BBNKB Denda</th>
+                      <th class="px-3 py-2.5 text-right bg-emerald-50/70 text-emerald-800">Jumlah BBNKB</th>
+                      <th class="px-3 py-2.5 text-right bg-violet-50/70 text-violet-900">Jumlah / Bulan</th>
+                      <th class="px-3 py-2.5 text-right">Porsi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-realisasi-opsen" class="divide-y divide-slate-200 tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- ========== VIEW 8: LAPORAN (PDF & EXCEL) ========== -->
         <section id="view-laporan" class="view-section hidden space-y-5">
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden max-w-3xl">
-            <div class="panel-header-navy px-5 py-4 text-white font-bold text-sm flex items-center gap-2">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex items-center gap-2">
               <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
-              <span>Pusat Cetak Laporan PDF &amp; Export Excel (.xlsx)</span>
+              <span>Pusat Cetak &amp; Unduh Laporan SIGIAD (PDF &amp; Excel)</span>
             </div>
             <div class="p-5 space-y-4">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Cakupan Laporan</label>
+                <label for="report-scope" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Pilih Cakupan Laporan</label>
                 <select id="report-scope" class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl outline-none focus:border-blue-600">
-                  <option value="all">Laporan Lengkap (Wilayah, Kategori, Kecamatan, Plat Merah, Kepatuhan, Realisasi STS, SAMSAT &amp; PAD)</option>
+                  <option value="all">Laporan Lengkap (Wilayah, Kategori, Kecamatan, Plat Merah, Kepatuhan, Realisasi STS, SAMSAT, PAD &amp; Opsen Pajak)</option>
                   <option value="wilayah">Rekapitulasi Tunggakan per Kabupaten/Kota</option>
                   <option value="kategori">Analisis Komposisi Kategori Tunggakan</option>
                   <option value="kecamatan">Rekapitulasi Tunggakan per Kecamatan</option>
@@ -1534,16 +1667,17 @@
                   <option value="realisasi">Rekapitulasi Data Realisasi (STS PKB &amp; BBNKB)</option>
                   <option value="samsat">Data Realisasi SAMSAT (Berdasarkan Kab./Kota)</option>
                   <option value="pad">Rekapitulasi Realisasi PAD (Target vs Realisasi)</option>
+                  <option value="opsen">Rekapitulasi Realisasi Opsen Pajak (PKB &amp; BBNKB)</option>
                 </select>
               </div>
-              <div class="flex flex-wrap gap-3 pt-2">
-                <button onclick="exportPDF(document.getElementById('report-scope').value)"
-                        class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold flex items-center gap-2 shadow">
-                  <i data-lucide="file-text" class="w-4 h-4"></i><span>Cetak Laporan PDF</span>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="exportPDF(document.getElementById('report-scope').value)"
+                        class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-2 shadow transition cursor-pointer">
+                  <i data-lucide="file-text" class="w-4 h-4"></i><span>Cetak / Unduh PDF</span>
                 </button>
-                <button onclick="exportExcel(document.getElementById('report-scope').value)"
-                        class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-2 shadow">
-                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span>Export ke Excel (.xlsx)</span>
+                <button type="button" onclick="exportExcel(document.getElementById('report-scope').value)"
+                        class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shadow transition cursor-pointer">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span>Unduh Excel (.xlsx)</span>
                 </button>
               </div>
             </div>
@@ -1553,16 +1687,16 @@
         <!-- ========== VIEW 9: PENGATURAN ========== -->
         <section id="view-pengaturan" class="view-section hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Tambah Perhatian Pimpinan -->
+            <!-- Tambah Catatan Perhatian Pimpinan -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
               <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm">Tambah Catatan Perhatian Pimpinan</div>
-              <form onsubmit="saveAlertForm(event)" class="p-4 space-y-3">
+              <form id="form-alert" onsubmit="saveAlertForm(event)" class="p-4 space-y-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Tipe</label>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tipe Catatan</label>
                   <select id="inp-alt-tipe" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
                     <option value="info">Informasi (Biru)</option>
-                    <option value="success">Capaian Positif (Hijau)</option>
-                    <option value="danger">Peringatan Prioritas (Merah)</option>
+                    <option value="success">Capaian / Positif (Hijau)</option>
+                    <option value="danger">Peringatan Penting (Merah)</option>
                   </select>
                 </div>
                 <div>
@@ -1646,7 +1780,7 @@
     //<![CDATA[
     // ==================== KONFIGURASI BACKEND ====================
     const IS_PREVIEW = false; // Ubah ke false jika sudah deploy Code.gs ke Google Apps Script
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzRjOyxizxZB27fy6WBHCqNektNv72qVhJHiTs6NR4JewZjefh4gcSygTqZ8nFuQr4LMg/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycby0Hb5xKEsaVDYXNSV9h7wQokUebrIrkm7dTJ1RDAEv0YGxOPQacsv4icenbWmp0Dy-zw/exec';
     const LOCAL_STORAGE_KEY = 'SITAGIH_BAPENDA_GTLO_V26';
 
     const WILAYAH_ORDER = [
@@ -1897,6 +2031,26 @@
       { id: 'PAD-10', no: 10, uraian: 'Lain-lain PAD yang Sah', target: 4026400000, realisasi: 19221179751.74 }
     ];
 
+    const INITIAL_OPSEN_PAJAK = {
+      tahun: '2026',
+      wilayahScope: 'SELURUH PROVINSI GORONTALO',
+      sourceFile: 'penerimaan-opsen-rekap-2026-20261225-221217.pdf',
+      rows: [
+        { no: 1, bulan: 'Januari', pkbPokok: 4913918678, pkbDenda: 33447306, bbnkbPokok: 7205408496, bbnkbDenda: 2662836 },
+        { no: 2, bulan: 'Februari', pkbPokok: 4581050404, pkbDenda: 3819692, bbnkbPokok: 6017970000, bbnkbDenda: 3252479 },
+        { no: 3, bulan: 'Maret', pkbPokok: 4205610909, pkbDenda: 42911646, bbnkbPokok: 4063180960, bbnkbDenda: 8774713 },
+        { no: 4, bulan: 'April', pkbPokok: 5164696031, pkbDenda: 60323923, bbnkbPokok: 7540183728, bbnkbDenda: 18504221 },
+        { no: 5, bulan: 'Mei', pkbPokok: 4514769325, pkbDenda: 50717455, bbnkbPokok: 6043745400, bbnkbDenda: 5837898 },
+        { no: 6, bulan: 'Juni', pkbPokok: 6187343378, pkbDenda: 79205470, bbnkbPokok: 8595336470, bbnkbDenda: 15723521 },
+        { no: 7, bulan: 'Juli', pkbPokok: 5342937016, pkbDenda: 68277445, bbnkbPokok: 8205580845, bbnkbDenda: 30865298 },
+        { no: 8, bulan: 'Agustus', pkbPokok: 6979252194, pkbDenda: 18973179, bbnkbPokok: 6147758446, bbnkbDenda: 5350488 },
+        { no: 9, bulan: 'September', pkbPokok: 5194960236, pkbDenda: 59678902, bbnkbPokok: 7287133986, bbnkbDenda: 14062618 },
+        { no: 10, bulan: 'Oktober', pkbPokok: 5071782412, pkbDenda: 66152704, bbnkbPokok: 6320311800, bbnkbDenda: 8162547 },
+        { no: 11, bulan: 'November', pkbPokok: 5111743048, pkbDenda: 74718296, bbnkbPokok: 6204282150, bbnkbDenda: 4556701 },
+        { no: 12, bulan: 'Desember', pkbPokok: 5229779738, pkbDenda: 17285023, bbnkbPokok: 4848686559, bbnkbDenda: 371052 }
+      ]
+    };
+
     // ==================== STATE APLIKASI ====================
     function getTodayIsoDate() {
       const now = new Date();
@@ -1921,6 +2075,7 @@
       samsatRekap: JSON.parse(JSON.stringify(INITIAL_SAMSAT_REKAP)),
       realisasiPad: JSON.parse(JSON.stringify(INITIAL_REALISASI_PAD)),
       realisasiPadSourceFile: 'Realisasi_PAD_2026.xlsx (Data Awal 2026)',
+      opsenPajak: JSON.parse(JSON.stringify(INITIAL_OPSEN_PAJAK)),
       targetRealisasi: 225000000000,
       alerts: JSON.parse(JSON.stringify(INITIAL_ALERTS)),
       activeView: 'dashboard',
@@ -1929,6 +2084,7 @@
       activeRealisasiTab: 'sts',
       execWilChartMode: 'kecamatan',
       padChartScale: 'log',
+      opsenChartMode: 'bar',
       customLogo: ''
     };
 
@@ -2095,6 +2251,7 @@
           samsatRekap: state.samsatRekap,
           realisasiPad: state.realisasiPad,
           realisasiPadSourceFile: state.realisasiPadSourceFile,
+          opsenPajak: state.opsenPajak,
           targetRealisasi: state.targetRealisasi,
           alerts: state.alerts,
           customLogo: state.customLogo
@@ -2123,6 +2280,7 @@
         if (saved.samsatRekap && Array.isArray(saved.samsatRekap.rows) && saved.samsatRekap.rows.length) state.samsatRekap = saved.samsatRekap;
         if (Array.isArray(saved.realisasiPad) && saved.realisasiPad.length) state.realisasiPad = saved.realisasiPad;
         if (saved.realisasiPadSourceFile) state.realisasiPadSourceFile = saved.realisasiPadSourceFile;
+        if (saved.opsenPajak && Array.isArray(saved.opsenPajak.rows) && saved.opsenPajak.rows.length) state.opsenPajak = saved.opsenPajak;
         if (saved.targetRealisasi) state.targetRealisasi = Number(saved.targetRealisasi) || 225000000000;
         if (Array.isArray(saved.alerts) && saved.alerts.length) state.alerts = saved.alerts;
         if (typeof saved.customLogo === 'string') state.customLogo = saved.customLogo;
@@ -2147,6 +2305,7 @@
       state.samsatRekap = JSON.parse(JSON.stringify(INITIAL_SAMSAT_REKAP));
       state.realisasiPad = JSON.parse(JSON.stringify(INITIAL_REALISASI_PAD));
       state.realisasiPadSourceFile = 'Realisasi_PAD_2026.xlsx (Data Awal 2026)';
+      state.opsenPajak = JSON.parse(JSON.stringify(INITIAL_OPSEN_PAJAK));
       state.targetRealisasi = 225000000000;
       state.alerts = JSON.parse(JSON.stringify(INITIAL_ALERTS));
       state.customLogo = '';
@@ -2362,6 +2521,7 @@
       if (d.samsatRekap && Array.isArray(d.samsatRekap.rows)) state.samsatRekap = d.samsatRekap;
       if (Array.isArray(d.realisasiPad) && d.realisasiPad.length) state.realisasiPad = d.realisasiPad;
       if (d.realisasiPadSourceFile) state.realisasiPadSourceFile = d.realisasiPadSourceFile;
+      if (d.opsenPajak && Array.isArray(d.opsenPajak.rows) && d.opsenPajak.rows.length) state.opsenPajak = d.opsenPajak;
       if (d.targetRealisasi) state.targetRealisasi = Number(d.targetRealisasi) || 225000000000;
       if (Array.isArray(d.alerts) && d.alerts.length) state.alerts = d.alerts;
       saveLocalState();
@@ -3879,11 +4039,10 @@
         </tr>
       `;
     }
-
-    // ==================== RENDER 7: DATA REALISASI (STS, SAMSAT, PAD) ====================
+    // ==================== RENDER 7: DATA REALISASI (STS, SAMSAT, PAD & OPSEN) ====================
     function renderRealisasiView() {
       const tab = state.activeRealisasiTab;
-      ['sts', 'samsat', 'pad'].forEach(t => {
+      ['sts', 'samsat', 'pad', 'opsen'].forEach(t => {
         const btn = document.getElementById(`tab-rl-${t}`);
         const pnl = document.getElementById(`panel-rl-${t}`);
         if (btn) {
@@ -3897,6 +4056,7 @@
       if (tab === 'sts') renderStsView();
       else if (tab === 'samsat') renderSamsatView();
       else if (tab === 'pad') renderPadView();
+      else if (tab === 'opsen') renderOpsenView();
     }
 
     function renderStsView() {
@@ -4312,21 +4472,338 @@
       }).join('');
     }
 
-    // ==================== CRUD HANDLERS ====================
+    // ==================== RENDER 7D: REALISASI OPSEN PAJAK (GRAFIK & KOMPOSISI) ====================
+    function setOpsenChartMode(mode) {
+      state.opsenChartMode = mode === 'trend' ? 'trend' : 'bar';
+      renderOpsenView();
+    }
+
+    function renderOpsenView() {
+      const op = state.opsenPajak || INITIAL_OPSEN_PAJAK;
+      const rows = (op.rows || []).map((r, i) => {
+        const pkbPokok = Number(r.pkbPokok) || 0;
+        const pkbDenda = Number(r.pkbDenda) || 0;
+        const bbnkbPokok = Number(r.bbnkbPokok) || 0;
+        const bbnkbDenda = Number(r.bbnkbDenda) || 0;
+        const jmlPkb = pkbPokok + pkbDenda;
+        const jmlBbnkb = bbnkbPokok + bbnkbDenda;
+        return {
+          no: r.no || (i + 1),
+          bulan: r.bulan || CAL_BULAN_ID[i] || `Bulan ${i + 1}`,
+          pkbPokok, pkbDenda, jmlPkb,
+          bbnkbPokok, bbnkbDenda, jmlBbnkb,
+          totalBulan: jmlPkb + jmlBbnkb
+        };
+      });
+
+      const totPkbPokok = rows.reduce((a, r) => a + r.pkbPokok, 0);
+      const totPkbDenda = rows.reduce((a, r) => a + r.pkbDenda, 0);
+      const totPkb = totPkbPokok + totPkbDenda;
+      const totBbnPokok = rows.reduce((a, r) => a + r.bbnkbPokok, 0);
+      const totBbnDenda = rows.reduce((a, r) => a + r.bbnkbDenda, 0);
+      const totBbn = totBbnPokok + totBbnDenda;
+      const totPokok = totPkbPokok + totBbnPokok;
+      const totDenda = totPkbDenda + totBbnDenda;
+      const grandTotal = totPkb + totBbn;
+      const activeMonths = rows.filter(r => r.totalBulan > 0).length;
+
+      const sharePkb = grandTotal > 0 ? (totPkb / grandTotal) * 100 : 0;
+      const shareBbn = grandTotal > 0 ? (totBbn / grandTotal) * 100 : 0;
+      const ratioDenda = grandTotal > 0 ? (totDenda / grandTotal) * 100 : 0;
+      const ratioPokok = grandTotal > 0 ? (totPokok / grandTotal) * 100 : 0;
+
+      // Update status scanner & 4 KPI
+      document.getElementById('opsen-pdf-status').textContent = `Sumber aktif: ${op.sourceFile || '-'} • ${op.wilayahScope || 'SELURUH PROVINSI GORONTALO'}`;
+      document.getElementById('opsen-scan-badge').textContent = `Tervalidasi ${activeMonths} Bulan`;
+      document.getElementById('opsen-tbl-scope').textContent = op.wilayahScope || 'SELURUH PROVINSI GORONTALO';
+      document.getElementById('opsen-kpi-tahun').textContent = op.tahun || '2026';
+
+      document.getElementById('opsen-kpi-pkb').textContent = fmtRpShort(totPkb);
+      document.getElementById('opsen-kpi-pkb-share').textContent = fmtPct(sharePkb);
+      document.getElementById('opsen-kpi-pkb-sub').textContent = `Pokok: ${fmtRpShort(totPkbPokok)} • Denda: ${fmtRpShort(totPkbDenda)}`;
+
+      document.getElementById('opsen-kpi-bbnkb').textContent = fmtRpShort(totBbn);
+      document.getElementById('opsen-kpi-bbnkb-share').textContent = fmtPct(shareBbn);
+      document.getElementById('opsen-kpi-bbnkb-sub').textContent = `Pokok: ${fmtRpShort(totBbnPokok)} • Denda: ${fmtRpShort(totBbnDenda)}`;
+
+      document.getElementById('opsen-kpi-denda').textContent = fmtRpShort(totDenda);
+      document.getElementById('opsen-kpi-denda-ratio').textContent = fmtPct(ratioDenda);
+      document.getElementById('opsen-kpi-denda-sub').textContent = `PKB: ${fmtRpShort(totPkbDenda)} • BBNKB: ${fmtRpShort(totBbnDenda)}`;
+
+      document.getElementById('opsen-kpi-grand').textContent = fmtRpShort(grandTotal);
+      document.getElementById('opsen-kpi-grand-full').textContent = fmtRp(grandTotal);
+
+      // Sakelar tombol mode grafik bulanan
+      const isTrend = state.opsenChartMode === 'trend';
+      const btnBar = document.getElementById('btn-opsen-mode-bar');
+      const btnTrend = document.getElementById('btn-opsen-mode-trend');
+      if (btnBar && btnTrend) {
+        btnBar.className = !isTrend
+          ? 'px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition cursor-pointer'
+          : 'px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition cursor-pointer';
+        btnTrend.className = isTrend
+          ? 'px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition cursor-pointer'
+          : 'px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition cursor-pointer';
+      }
+
+      const barTitle = document.getElementById('opsen-bar-title');
+      if (barTitle) {
+        barTitle.textContent = isTrend
+          ? 'Tren Total Realisasi Opsen Pajak per Bulan (Miliar Rp)'
+          : 'Grafik Realisasi Bulanan Opsen PKB vs Opsen BBNKB (Miliar Rp)';
+      }
+
+      // Grafik 1: Bulanan (Batang PKB vs BBNKB + Garis Total, atau Mode Tren)
+      if (!isTrend) {
+        makeChart('chart-opsen-bar', {
+          type: 'bar',
+          data: {
+            labels: rows.map(r => r.bulan.slice(0, 3)),
+            datasets: [
+              {
+                label: 'Opsen PKB (M)',
+                data: rows.map(r => +(r.jmlPkb / 1e9).toFixed(2)),
+                backgroundColor: '#0E2A63',
+                borderRadius: 5
+              },
+              {
+                label: 'Opsen BBNKB (M)',
+                data: rows.map(r => +(r.jmlBbnkb / 1e9).toFixed(2)),
+                backgroundColor: '#10B981',
+                borderRadius: 5
+              },
+              {
+                type: 'line',
+                label: 'Total / Bulan (M)',
+                data: rows.map(r => +(r.totalBulan / 1e9).toFixed(2)),
+                borderColor: '#7C3AED',
+                backgroundColor: 'rgba(124, 58, 237, 0.12)',
+                borderWidth: 2.5,
+                tension: 0.3,
+                pointRadius: 3.5,
+                pointBackgroundColor: '#7C3AED',
+                fill: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0] ? items[0].dataIndex : 0;
+                    return rows[idx] ? rows[idx].bulan : '';
+                  },
+                  label: ctx => {
+                    const r = rows[ctx.dataIndex];
+                    if (!r) return '';
+                    if (ctx.datasetIndex === 0) return ` Opsen PKB: ${fmtRp(r.jmlPkb)}`;
+                    if (ctx.datasetIndex === 1) return ` Opsen BBNKB: ${fmtRp(r.jmlBbnkb)}`;
+                    return ` Total Bulan: ${fmtRp(r.totalBulan)}`;
+                  }
+                }
+              }
+            },
+            scales: { y: { beginAtZero: true, ticks: { callback: v => v + ' M' } } }
+          }
+        });
+      } else {
+        makeChart('chart-opsen-bar', {
+          type: 'line',
+          data: {
+            labels: rows.map(r => r.bulan.slice(0, 3)),
+            datasets: [
+              {
+                label: 'Total Opsen / Bulan (M)',
+                data: rows.map(r => +(r.totalBulan / 1e9).toFixed(2)),
+                borderColor: '#7C3AED',
+                backgroundColor: 'rgba(124, 58, 237, 0.15)',
+                borderWidth: 3,
+                tension: 0.35,
+                fill: true,
+                pointRadius: 4,
+                pointBackgroundColor: '#7C3AED'
+              },
+              {
+                label: 'Opsen PKB (M)',
+                data: rows.map(r => +(r.jmlPkb / 1e9).toFixed(2)),
+                borderColor: '#0E2A63',
+                borderWidth: 2,
+                borderDash: [5, 4],
+                tension: 0.3,
+                fill: false,
+                pointRadius: 3
+              },
+              {
+                label: 'Opsen BBNKB (M)',
+                data: rows.map(r => +(r.jmlBbnkb / 1e9).toFixed(2)),
+                borderColor: '#10B981',
+                borderWidth: 2,
+                borderDash: [5, 4],
+                tension: 0.3,
+                fill: false,
+                pointRadius: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0] ? items[0].dataIndex : 0;
+                    return rows[idx] ? rows[idx].bulan : '';
+                  },
+                  label: ctx => {
+                    const r = rows[ctx.dataIndex];
+                    if (!r) return '';
+                    if (ctx.datasetIndex === 0) return ` Total Bulan: ${fmtRp(r.totalBulan)}`;
+                    if (ctx.datasetIndex === 1) return ` Opsen PKB: ${fmtRp(r.jmlPkb)}`;
+                    return ` Opsen BBNKB: ${fmtRp(r.jmlBbnkb)}`;
+                  }
+                }
+              }
+            },
+            scales: { y: { beginAtZero: true, ticks: { callback: v => v + ' M' } } }
+          }
+        });
+      }
+
+      // Ringkasan puncak & rata-rata di bawah grafik bulanan
+      const activeRows = rows.filter(r => r.totalBulan > 0);
+      const peakRow = activeRows.length ? activeRows.reduce((best, r) => r.totalBulan > best.totalBulan ? r : best, activeRows[0]) : null;
+      const lowRow = activeRows.length ? activeRows.reduce((low, r) => r.totalBulan < low.totalBulan ? r : low, activeRows[0]) : null;
+      const avgMonth = activeRows.length ? (grandTotal / activeRows.length) : 0;
+      const barFooter = document.getElementById('opsen-bar-footer');
+      if (barFooter) {
+        barFooter.innerHTML = `
+          <div><span class="text-slate-500 block">Bulan Tertinggi</span><strong class="text-emerald-700 text-xs">${peakRow ? `${esc(peakRow.bulan)} (${fmtRpShort(peakRow.totalBulan)})` : '-'}</strong></div>
+          <div><span class="text-slate-500 block">Bulan Terendah</span><strong class="text-amber-700 text-xs">${lowRow ? `${esc(lowRow.bulan)} (${fmtRpShort(lowRow.totalBulan)})` : '-'}</strong></div>
+          <div class="col-span-2 sm:col-span-1"><span class="text-slate-500 block">Rata-rata / Bulan</span><strong class="text-[#0E2A63] text-xs">${fmtRpShort(avgMonth)}</strong></div>
+        `;
+      }
+
+      // Grafik 2: Komposisi (Doughnut 4 Komponen: PKB Pokok, PKB Denda, BBNKB Pokok, BBNKB Denda)
+      const compItems = [
+        { label: 'Opsen PKB Pokok', val: totPkbPokok, color: '#0E2A63' },
+        { label: 'Opsen BBNKB Pokok', val: totBbnPokok, color: '#10B981' },
+        { label: 'Opsen PKB Denda', val: totPkbDenda, color: '#F59E0B' },
+        { label: 'Opsen BBNKB Denda', val: totBbnDenda, color: '#8B5CF6' }
+      ];
+      makeChart('chart-opsen-comp', {
+        type: 'doughnut',
+        data: {
+          labels: compItems.map(c => c.label),
+          datasets: [{
+            data: compItems.map(c => c.val),
+            backgroundColor: compItems.map(c => c.color),
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '56%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 12, padding: 8, font: { size: 10, weight: 'bold' } }
+            },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const it = compItems[ctx.dataIndex];
+                  const pct = grandTotal > 0 ? (it.val / grandTotal) * 100 : 0;
+                  return ` ${it.label}: ${fmtRpShort(it.val)} (${fmtPct(pct)})`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Visualisasi Bar Komposisi Detail (Opsen PKB vs BBNKB dan Pokok vs Denda)
+      const compBox = document.getElementById('opsen-comp-breakdown');
+      if (compBox) {
+        compBox.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-[#0E2A63]">Opsen PKB (${fmtPct(sharePkb)})</span>
+              <span class="text-emerald-700">Opsen BBNKB (${fmtPct(shareBbn)})</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-200">
+              <div class="bg-[#0E2A63] h-full transition-all" style="width:${sharePkb.toFixed(2)}%"></div>
+              <div class="bg-emerald-500 h-full transition-all" style="width:${shareBbn.toFixed(2)}%"></div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-slate-700">Total Pokok (${fmtPct(ratioPokok)})</span>
+              <span class="text-amber-700">Total Denda (${fmtPct(ratioDenda)})</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-200">
+              <div class="bg-violet-600 h-full transition-all" style="width:${ratioPokok.toFixed(2)}%"></div>
+              <div class="bg-amber-500 h-full transition-all" style="width:${ratioDenda.toFixed(2)}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Tabel Rekapitulasi Bulanan Opsen Pajak
+      document.getElementById('tbody-realisasi-opsen').innerHTML = rows.map(r => {
+        const porsi = grandTotal > 0 ? (r.totalBulan / grandTotal) * 100 : 0;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 text-center font-bold text-slate-500">${r.no}</td>
+            <td class="px-3 py-2 font-bold text-slate-800">${esc(r.bulan)}</td>
+            <td class="px-3 py-2 text-right">${fmtRp(r.pkbPokok)}</td>
+            <td class="px-3 py-2 text-right text-amber-700">${fmtRp(r.pkbDenda)}</td>
+            <td class="px-3 py-2 text-right font-bold text-[#0E2A63] bg-blue-50/40">${fmtRp(r.jmlPkb)}</td>
+            <td class="px-3 py-2 text-right">${fmtRp(r.bbnkbPokok)}</td>
+            <td class="px-3 py-2 text-right text-amber-700">${fmtRp(r.bbnkbDenda)}</td>
+            <td class="px-3 py-2 text-right font-bold text-emerald-700 bg-emerald-50/40">${fmtRp(r.jmlBbnkb)}</td>
+            <td class="px-3 py-2 text-right font-extrabold text-violet-900 bg-violet-50/40">${fmtRp(r.totalBulan)}</td>
+            <td class="px-3 py-2 text-right font-bold text-blue-700">${fmtPct(porsi)}</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-violet-50 font-extrabold text-[#0E2A63] border-t-2 border-violet-200">
+          <td colspan="2" class="px-3 py-2.5 text-right uppercase">GRAND TOTAL OPSEN</td>
+          <td class="px-3 py-2.5 text-right">${fmtRp(totPkbPokok)}</td>
+          <td class="px-3 py-2.5 text-right text-amber-700">${fmtRp(totPkbDenda)}</td>
+          <td class="px-3 py-2.5 text-right text-[#0E2A63]">${fmtRp(totPkb)}</td>
+          <td class="px-3 py-2.5 text-right">${fmtRp(totBbnPokok)}</td>
+          <td class="px-3 py-2.5 text-right text-amber-700">${fmtRp(totBbnDenda)}</td>
+          <td class="px-3 py-2.5 text-right text-emerald-700">${fmtRp(totBbn)}</td>
+          <td class="px-3 py-2.5 text-right text-violet-900">${fmtRp(grandTotal)}</td>
+          <td class="px-3 py-2.5 text-right">100,00%</td>
+        </tr>
+      `;
+    }
+
+    // ==================== HANDLER CRUD DATA ====================
     function saveKatForm(e) {
       e.preventDefault();
       const id = document.getElementById('inp-kat-id').value || `KAT-${Date.now()}`;
+      const unit = Number(document.getElementById('inp-kat-unit').value) || 0;
+      const pokok = Number(document.getElementById('inp-kat-pokok').value) || 0;
+      const denda = Number(document.getElementById('inp-kat-denda').value) || 0;
       const item = {
         id,
         tanggal: document.getElementById('inp-kat-tgl').value || state.cutoffTanggal,
         jenis: state.activeJenis,
         wilayah: document.getElementById('inp-kat-wil').value,
         kategori: document.getElementById('inp-kat-nama').value,
-        unit: Number(document.getElementById('inp-kat-unit').value) || 0,
-        pokok: Number(document.getElementById('inp-kat-pokok').value) || 0,
-        denda: Number(document.getElementById('inp-kat-denda').value) || 0
+        unit, pokok, denda,
+        total: pokok + denda
       };
-      item.total = item.pokok + item.denda;
       const idx = state.kategori.findIndex(x => x.id === id);
       if (idx >= 0) state.kategori[idx] = item;
       else state.kategori.push(item);
@@ -5195,7 +5672,207 @@
       }
     }
 
-    // ==================== EXPORT PDF & EXCEL (TOTAL PAD DI BARIS ATAS) ====================
+    // 7. Sistem Scanner PDF — Realisasi Opsen Pajak (Klik maupun Drag & Drop)
+    function handleOpsenDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dz = document.getElementById('opsen-dropzone');
+      if (dz) dz.classList.add('bg-violet-50', 'border-violet-600');
+    }
+
+    function handleOpsenDragLeave(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dz = document.getElementById('opsen-dropzone');
+      if (dz) dz.classList.remove('bg-violet-50', 'border-violet-600');
+    }
+
+    function handleOpsenDrop(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      handleOpsenDragLeave(e);
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) {
+        scanOpsenPdfFile(files[0]);
+      }
+    }
+
+    function handleUploadOpsenPDF(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      scanOpsenPdfFile(file).finally(() => {
+        e.target.value = '';
+      });
+    }
+
+    async function scanOpsenPdfFile(file) {
+      const statusEl = document.getElementById('opsen-pdf-status');
+      const badgeEl = document.getElementById('opsen-scan-badge');
+      if (statusEl) statusEl.textContent = `Memindai dokumen PDF ${file.name}...`;
+      if (badgeEl) {
+        badgeEl.textContent = 'Scanning PDF...';
+        badgeEl.className = 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold';
+      }
+
+      try {
+        const { lines } = await extractPdfData(file);
+
+        // Deteksi wilayah/cakupan & tahun dari header PDF
+        let wilayahScope = 'SELURUH PROVINSI GORONTALO';
+        let tahunDet = '2026';
+        for (let i = 0; i < Math.min(12, lines.length); i++) {
+          const u = lines[i].toUpperCase();
+          if (/SELURUH\s+PROVINSI|KOTA\s+GORONTALO|KAB\.?\s*[A-Z]+/i.test(u) && !/OPSEN|POKOK|DENDA|BULAN/.test(u)) {
+            wilayahScope = lines[i].trim();
+          }
+          const yMatch = lines[i].match(/\b(202[4-9]|203\d)\b/);
+          if (yMatch) tahunDet = yMatch[1];
+        }
+        // Cek tahun di halaman 2 jika lebih baru (seperti 2025 pada hal.1 dan 2026 pada hal.2)
+        const allYears = (lines.join(' ').match(/\b(202[5-9]|203\d)\b/g) || []).map(Number);
+        if (allYears.length) tahunDet = String(Math.max(...allYears));
+
+        const extractRpTokens = str => (String(str || '').match(/\d{1,3}(?:\.\d{3})+|\b\d{4,}\b/g) || [])
+          .map(t => Math.round(parseIndoNumber(t)))
+          .filter(n => n > 0 && !(n >= 2020 && n <= 2035));
+
+        const monthPositions = [];
+        lines.forEach((line, idx) => {
+          if (/DICETAK|TANGGAL|PERIODE/i.test(line)) return;
+          for (let mIdx = 0; mIdx < CAL_BULAN_ID.length; mIdx++) {
+            const bName = CAL_BULAN_ID[mIdx];
+            if (new RegExp(`\\b${bName}\\b`, 'i').test(line)) {
+              if (!monthPositions.some(mp => mp.mIdx === mIdx)) {
+                monthPositions.push({ mIdx, bulan: bName, idx });
+              }
+              break;
+            }
+          }
+        });
+        monthPositions.sort((a, b) => a.idx - b.idx);
+
+        const foundMap = {};
+        monthPositions.forEach((mp, posIdx) => {
+          const prevBoundary = posIdx > 0 ? monthPositions[posIdx - 1].idx + 1 : 0;
+          const nextBoundary = posIdx < monthPositions.length - 1 ? monthPositions[posIdx + 1].idx : Math.min(lines.length, mp.idx + 6);
+          const startIdx = Math.max(prevBoundary, mp.idx - 2);
+          const endIdx = Math.min(nextBoundary, mp.idx + 5);
+
+          // Cari nilai verifikasi JUMLAH PKB dan JUMLAH BBNKB di blok bulan ini
+          let targetJmlPkb = 0;
+          let targetJmlBbnkb = 0;
+          let candidate4 = null;
+
+          for (let j = startIdx; j < endIdx; j++) {
+            const ln = lines[j];
+            const up = ln.toUpperCase();
+            if (/JUMLAH\s*PKB/i.test(up)) {
+              const afterPkb = ln.slice(up.indexOf('JUMLAH'));
+              const tks = extractRpTokens(afterPkb);
+              if (tks.length >= 1) targetJmlPkb = tks[0];
+              if (/JUMLAH\s*BBNKB/i.test(up) && tks.length >= 2) targetJmlBbnkb = tks[1];
+            } else if (/JUMLAH\s*BBNKB/i.test(up)) {
+              const tks = extractRpTokens(ln);
+              if (tks.length >= 1) targetJmlBbnkb = tks[tks.length - 1];
+            }
+
+            // Baris komponen 4 angka (Pokok PKB, Denda PKB, Pokok BBNKB, Denda BBNKB)
+            if (!/JUMLAH\s*(PKB|BBNKB|PER\s*BULAN)|OPSEN|POKOK|DENDA/i.test(up)) {
+              const tks = extractRpTokens(ln);
+              if (tks.length >= 4 && !candidate4) {
+                candidate4 = tks.slice(0, 4);
+              }
+            }
+          }
+
+          // Fallback jika nama bulan dan 4 angka berada di baris yang sama
+          if (!candidate4) {
+            const sameLineNums = extractRpTokens(lines[mp.idx]);
+            if (sameLineNums.length >= 4) candidate4 = sameLineNums.slice(0, 4);
+          }
+
+          if (candidate4 && candidate4.length >= 4) {
+            let [a, b, c, d] = candidate4;
+
+            // Validasi matematis terhadap JUMLAH PKB & JUMLAH BBNKB agar Pokok & Denda tidak pernah tertukar (mis. anomali urutan X PDF)
+            if (targetJmlPkb > 0 && targetJmlBbnkb > 0) {
+              const pairs = [
+                [[a, b], [c, d]],
+                [[a, c], [b, d]],
+                [[a, d], [b, c]]
+              ];
+              for (let p = 0; p < pairs.length; p++) {
+                const [p1, p2] = pairs[p];
+                if (Math.abs((p1[0] + p1[1]) - targetJmlPkb) <= 5 && Math.abs((p2[0] + p2[1]) - targetJmlBbnkb) <= 5) {
+                  a = Math.max(p1[0], p1[1]);
+                  b = Math.min(p1[0], p1[1]);
+                  c = Math.max(p2[0], p2[1]);
+                  d = Math.min(p2[0], p2[1]);
+                  break;
+                } else if (Math.abs((p2[0] + p2[1]) - targetJmlPkb) <= 5 && Math.abs((p1[0] + p1[1]) - targetJmlBbnkb) <= 5) {
+                  a = Math.max(p2[0], p2[1]);
+                  b = Math.min(p2[0], p2[1]);
+                  c = Math.max(p1[0], p1[1]);
+                  d = Math.min(p1[0], p1[1]);
+                  break;
+                }
+              }
+            } else {
+              // Tanpa baris jumlah: Pokok selalu lebih besar dari Denda
+              if (a < b) { const tmp = a; a = b; b = tmp; }
+              if (c < d) { const tmp = c; c = d; d = tmp; }
+            }
+
+            foundMap[mp.bulan] = {
+              no: mp.mIdx + 1,
+              bulan: mp.bulan,
+              pkbPokok: a,
+              pkbDenda: b,
+              bbnkbPokok: c,
+              bbnkbDenda: d
+            };
+          }
+        });
+
+        const detectedCount = Object.keys(foundMap).length;
+        if (detectedCount === 0) {
+          if (statusEl) statusEl.textContent = `Gagal memindai: tabel Realisasi Opsen Pajak tidak ditemukan pada ${file.name}.`;
+          if (badgeEl) {
+            badgeEl.textContent = 'Scan Gagal';
+            badgeEl.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold';
+          }
+          showToast('Format tabel Realisasi Opsen Pajak tidak ditemukan pada PDF ini.', 'error');
+          return;
+        }
+
+        const parsedRows = CAL_BULAN_ID.map((b, i) => foundMap[b] || {
+          no: i + 1, bulan: b, pkbPokok: 0, pkbDenda: 0, bbnkbPokok: 0, bbnkbDenda: 0
+        });
+
+        state.opsenPajak = {
+          tahun: tahunDet,
+          wilayahScope,
+          sourceFile: file.name,
+          rows: parsedRows
+        };
+        saveLocalState();
+        gasCall('replaceOpsenPajak', { data: state.opsenPajak });
+        renderOpsenView();
+        if (badgeEl) {
+          badgeEl.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold';
+        }
+        showToast(`Scanner berhasil membaca ${detectedCount} bulan Realisasi Opsen Pajak dari ${file.name}.`, 'success');
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Gagal memindai ${file.name}: ${err.message}`;
+        if (badgeEl) {
+          badgeEl.textContent = 'Scan Error';
+          badgeEl.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold';
+        }
+        showToast('Gagal memproses file PDF Opsen Pajak.', 'error');
+      }
+    }
+
+    // ==================== EXPORT LAPORAN PDF & EXCEL ====================
     function buildPadReportRows() {
       const rows = state.realisasiPad || [];
       const totTarget = rows.reduce((a, r) => a + (Number(r.target) || 0), 0);
@@ -5209,19 +5886,25 @@
 
       const out = [
         {
-          no: '', uraian: 'PAD (TOTAL PENDAPATAN ASLI DAERAH)',
-          target: totTarget, realisasi: totReal,
+          no: '',
+          uraian: 'PAD (TOTAL PENDAPATAN ASLI DAERAH)',
+          target: totTarget,
+          realisasi: totReal,
           pct: totTarget > 0 ? (totReal / totTarget) * 100 : 0,
           sisa: totSisa,
           pctSisa: totTarget > 0 ? (totSisa / totTarget) * 100 : 0,
-          isTotal: true
+          isTotal: true,
+          isSubtotal: false
         },
         {
-          no: '', uraian: 'Pajak Daerah',
-          target: pTarget, realisasi: pReal,
+          no: '',
+          uraian: 'Pajak Daerah',
+          target: pTarget,
+          realisasi: pReal,
           pct: pTarget > 0 ? (pReal / pTarget) * 100 : 0,
           sisa: pSisa,
           pctSisa: pTarget > 0 ? (pSisa / pTarget) * 100 : 0,
+          isTotal: false,
           isSubtotal: true
         }
       ];
@@ -5432,6 +6115,38 @@
         });
       }
 
+      if (scope === 'all' || scope === 'opsen') {
+        const op = state.opsenPajak || INITIAL_OPSEN_PAJAK;
+        const rows = op.rows || [];
+        const grand = rows.reduce((a, r) => a + (Number(r.pkbPokok) || 0) + (Number(r.pkbDenda) || 0) + (Number(r.bbnkbPokok) || 0) + (Number(r.bbnkbDenda) || 0), 0);
+        const body = rows.map((r, i) => {
+          const jPkb = (Number(r.pkbPokok) || 0) + (Number(r.pkbDenda) || 0);
+          const jBbn = (Number(r.bbnkbPokok) || 0) + (Number(r.bbnkbDenda) || 0);
+          const tot = jPkb + jBbn;
+          return [
+            r.no || (i + 1), r.bulan,
+            fmtRp(r.pkbPokok), fmtRp(r.pkbDenda), fmtRp(jPkb),
+            fmtRp(r.bbnkbPokok), fmtRp(r.bbnkbDenda), fmtRp(jBbn),
+            fmtRp(tot), fmtPct(grand > 0 ? (tot / grand) * 100 : 0)
+          ];
+        });
+        const tPkbP = rows.reduce((a, r) => a + (Number(r.pkbPokok) || 0), 0);
+        const tPkbD = rows.reduce((a, r) => a + (Number(r.pkbDenda) || 0), 0);
+        const tBbnP = rows.reduce((a, r) => a + (Number(r.bbnkbPokok) || 0), 0);
+        const tBbnD = rows.reduce((a, r) => a + (Number(r.bbnkbDenda) || 0), 0);
+        body.push([
+          '', 'GRAND TOTAL',
+          fmtRp(tPkbP), fmtRp(tPkbD), fmtRp(tPkbP + tPkbD),
+          fmtRp(tBbnP), fmtRp(tBbnD), fmtRp(tBbnP + tBbnD),
+          fmtRp(grand), '100,00%'
+        ]);
+        addSection(
+          `DATA REALISASI OPSEN PAJAK — ${op.wilayahScope || 'SELURUH PROVINSI GORONTALO'} (${op.tahun || '2026'})`,
+          ['No', 'Bulan', 'PKB Pokok', 'PKB Denda', 'Jml PKB', 'BBNKB Pokok', 'BBNKB Denda', 'Jml BBNKB', 'Total / Bulan', 'Porsi'],
+          body
+        );
+      }
+
       doc.save(`Laporan_SIGIAD_${scope}_2026.pdf`);
       showToast('Laporan PDF berhasil diunduh.', 'success');
     }
@@ -5491,6 +6206,30 @@
         const wsPad = XLSX.utils.json_to_sheet(padRep);
         wsPad['!cols'] = [{ wch: 5 }, { wch: 46 }, { wch: 18 }, { wch: 18 }, { wch: 10 }, { wch: 20 }, { wch: 14 }];
         XLSX.utils.book_append_sheet(wb, wsPad, 'Realisasi_PAD');
+      }
+
+      if (scope === 'all' || scope === 'opsen') {
+        const op = state.opsenPajak || INITIAL_OPSEN_PAJAK;
+        const rows = op.rows || [];
+        const grand = rows.reduce((a, r) => a + (Number(r.pkbPokok) || 0) + (Number(r.pkbDenda) || 0) + (Number(r.bbnkbPokok) || 0) + (Number(r.bbnkbDenda) || 0), 0);
+        const opData = rows.map((r, i) => {
+          const jPkb = (Number(r.pkbPokok) || 0) + (Number(r.pkbDenda) || 0);
+          const jBbn = (Number(r.bbnkbPokok) || 0) + (Number(r.bbnkbDenda) || 0);
+          const tot = jPkb + jBbn;
+          return {
+            No: r.no || (i + 1),
+            Bulan: r.bulan,
+            'Opsen PKB Pokok': Number(r.pkbPokok) || 0,
+            'Opsen PKB Denda': Number(r.pkbDenda) || 0,
+            'Jumlah PKB': jPkb,
+            'Opsen BBNKB Pokok': Number(r.bbnkbPokok) || 0,
+            'Opsen BBNKB Denda': Number(r.bbnkbDenda) || 0,
+            'Jumlah BBNKB': jBbn,
+            'Jumlah Per Bulan': tot,
+            'Komposisi (%)': Number((grand > 0 ? (tot / grand) * 100 : 0).toFixed(2))
+          };
+        });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(opData), 'Realisasi_Opsen_Pajak');
       }
 
       XLSX.writeFile(wb, `Laporan_SIGIAD_${scope}_2026.xlsx`);
