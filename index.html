@@ -450,6 +450,35 @@
             </div>
           </div>
 
+          <!-- 4 Kartu KPI Progres Realisasi PAD (Sinkron Otomatis dengan Sub Menu Realisasi PAD) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <div class="text-xs font-bold text-slate-500">Total Target PAD</div>
+              <div id="exec-pad-kpi-target" class="text-base sm:text-lg font-extrabold tracking-tight text-[#0E2A63] tabular-nums mt-1 break-words">Rp0</div>
+              <div id="exec-pad-kpi-target-full" class="text-[11px] font-semibold text-slate-500 tabular-nums">Rp0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+              <div class="text-xs font-bold text-slate-500">Total Realisasi PAD</div>
+              <div id="exec-pad-kpi-realisasi" class="text-base sm:text-lg font-extrabold tracking-tight text-emerald-700 tabular-nums mt-1 break-words">Rp0</div>
+              <div id="exec-pad-kpi-realisasi-full" class="text-[11px] font-semibold text-emerald-600 tabular-nums">Rp0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+              <div class="text-xs font-bold text-slate-500">Sisa / Lebih Target</div>
+              <div id="exec-pad-kpi-sisa" class="text-base sm:text-lg font-extrabold tracking-tight text-amber-700 tabular-nums mt-1 break-words">Rp0</div>
+              <div id="exec-pad-kpi-sisa-pct" class="text-[11px] font-bold text-amber-600">0,00%</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Progres Capaian PAD</span>
+                <span id="exec-pad-kpi-pct" class="text-lg font-extrabold text-blue-700 tabular-nums">0,00%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mt-3 border border-slate-200">
+                <div id="exec-pad-kpi-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div id="exec-pad-kpi-bar-lbl" class="text-[11px] font-semibold text-slate-500 mt-1.5">0 dari 0 komponen mencapai target</div>
+            </div>
+          </div>
+
           <!-- 4 Kartu KPI Utama -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -465,7 +494,7 @@
                 <span class="text-xs font-bold text-slate-500">Total Pokok PKB</span>
                 <span class="p-2 rounded-xl bg-emerald-50 text-emerald-700"><i data-lucide="wallet" class="w-4 h-4"></i></span>
               </div>
-              <div id="kpi-pokok" class="text-2xl font-extrabold text-emerald-700 tabular-nums mt-2">Rp0</div>
+              <div id="kpi-pokok" class="text-base sm:text-lg font-extrabold tracking-tight text-emerald-700 tabular-nums mt-2 break-words">Rp0</div>
               <div id="kpi-pokok-full" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Rp0</div>
             </div>
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -473,7 +502,7 @@
                 <span class="text-xs font-bold text-slate-500">Total Denda PKB</span>
                 <span class="p-2 rounded-xl bg-amber-50 text-amber-700"><i data-lucide="receipt" class="w-4 h-4"></i></span>
               </div>
-              <div id="kpi-denda" class="text-2xl font-extrabold text-amber-700 tabular-nums mt-2">Rp0</div>
+              <div id="kpi-denda" class="text-base sm:text-lg font-extrabold tracking-tight text-amber-700 tabular-nums mt-2 break-words">Rp0</div>
               <div id="kpi-denda-full" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Rp0</div>
             </div>
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -481,7 +510,7 @@
                 <span class="text-xs font-bold text-slate-500">Total Potensi (Pokok + Denda)</span>
                 <span class="p-2 rounded-xl bg-purple-50 text-purple-700"><i data-lucide="coins" class="w-4 h-4"></i></span>
               </div>
-              <div id="kpi-total" class="text-2xl font-extrabold text-purple-700 tabular-nums mt-2">Rp0</div>
+              <div id="kpi-total" class="text-base sm:text-lg font-extrabold tracking-tight text-purple-700 tabular-nums mt-2 break-words">Rp0</div>
               <div id="kpi-total-full" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Rp0</div>
             </div>
           </div>
@@ -1402,17 +1431,17 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                 <div class="text-xs font-bold text-slate-500">Total Target PAD</div>
-                <div id="pad-kpi-target" class="text-xl font-extrabold text-[#0E2A63] tabular-nums mt-1">Rp0</div>
+                <div id="pad-kpi-target" class="text-base sm:text-lg font-extrabold tracking-tight text-[#0E2A63] tabular-nums mt-1 break-words">Rp0</div>
                 <div id="pad-kpi-target-full" class="text-[11px] font-semibold text-slate-500 tabular-nums">Rp0</div>
               </div>
               <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
                 <div class="text-xs font-bold text-slate-500">Total Realisasi PAD</div>
-                <div id="pad-kpi-realisasi" class="text-xl font-extrabold text-emerald-700 tabular-nums mt-1">Rp0</div>
+                <div id="pad-kpi-realisasi" class="text-base sm:text-lg font-extrabold tracking-tight text-emerald-700 tabular-nums mt-1 break-words">Rp0</div>
                 <div id="pad-kpi-realisasi-full" class="text-[11px] font-semibold text-emerald-600 tabular-nums">Rp0</div>
               </div>
               <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
                 <div class="text-xs font-bold text-slate-500">Sisa / Lebih Target</div>
-                <div id="pad-kpi-sisa" class="text-xl font-extrabold text-amber-700 tabular-nums mt-1">Rp0</div>
+                <div id="pad-kpi-sisa" class="text-base sm:text-lg font-extrabold tracking-tight text-amber-700 tabular-nums mt-1 break-words">Rp0</div>
                 <div id="pad-kpi-sisa-pct" class="text-[11px] font-bold text-amber-600">0,00%</div>
               </div>
               <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
@@ -1780,7 +1809,7 @@
     //<![CDATA[
     // ==================== KONFIGURASI BACKEND ====================
     const IS_PREVIEW = false; // Ubah ke false jika sudah deploy Code.gs ke Google Apps Script
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycby0Hb5xKEsaVDYXNSV9h7wQokUebrIrkm7dTJ1RDAEv0YGxOPQacsv4icenbWmp0Dy-zw/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxigXsVhioaCBjV_lo8unyEC5P9ocB6FlBYbtf4koFdJv2zV-PfeafYzEAEgoI1Om-ehA/exec';
     const LOCAL_STORAGE_KEY = 'SITAGIH_BAPENDA_GTLO_V26';
 
     const WILAYAH_ORDER = [
@@ -2987,18 +3016,18 @@
       document.getElementById('kpi-unit-sub').textContent = wil === 'ALL'
         ? 'Seluruh 6 Kab/Kota'
         : `${wil} • ${fmtPct(provTotU > 0 ? (totU / provTotU) * 100 : 0)} dari Provinsi`;
-      document.getElementById('kpi-pokok').textContent = fmtRpShort(totP);
+      document.getElementById('kpi-pokok').textContent = fmtRp(totP);
       document.getElementById('kpi-pokok-full').textContent = wil === 'ALL'
-        ? fmtRp(totP)
-        : `${fmtRp(totP)} (${fmtPct(provTotP > 0 ? (totP / provTotP) * 100 : 0)})`;
-      document.getElementById('kpi-denda').textContent = fmtRpShort(totD);
+        ? fmtRpShort(totP)
+        : `${fmtRpShort(totP)} (${fmtPct(provTotP > 0 ? (totP / provTotP) * 100 : 0)})`;
+      document.getElementById('kpi-denda').textContent = fmtRp(totD);
       document.getElementById('kpi-denda-full').textContent = wil === 'ALL'
-        ? fmtRp(totD)
-        : `${fmtRp(totD)} (${fmtPct(provTotD > 0 ? (totD / provTotD) * 100 : 0)})`;
-      document.getElementById('kpi-total').textContent = fmtRpShort(totAll);
+        ? fmtRpShort(totD)
+        : `${fmtRpShort(totD)} (${fmtPct(provTotD > 0 ? (totD / provTotD) * 100 : 0)})`;
+      document.getElementById('kpi-total').textContent = fmtRp(totAll);
       document.getElementById('kpi-total-full').textContent = wil === 'ALL'
-        ? fmtRp(totAll)
-        : `${fmtRp(totAll)} (${fmtPct(provTotAll > 0 ? (totAll / provTotAll) * 100 : 0)})`;
+        ? fmtRpShort(totAll)
+        : `${fmtRpShort(totAll)} (${fmtPct(provTotAll > 0 ? (totAll / provTotAll) * 100 : 0)})`;
 
       // Grafik 1: Komposisi Kategori Tunggakan (otomatis mengikuti wilayah)
       const katTitle = document.getElementById('exec-kat-title');
@@ -3384,15 +3413,33 @@
       const r2r4Footer = document.getElementById('exec-r2r4-footer');
       if (r2r4Footer) {
         r2r4Footer.innerHTML = `
-          <div class="flex items-center justify-between pr-2 border-r border-slate-200">
-            <span class="font-bold text-amber-700">Roda 2</span>
-            <span class="text-right"><strong class="text-slate-800 block">${fmtInt(r2TotU)} unit</strong><span class="text-slate-500">${fmtRpShort(r2TotRp)}</span></span>
-          </div>
-          <div class="flex items-center justify-between pl-1">
-            <span class="font-bold text-[#0E2A63]">Roda 4</span>
-            <span class="text-right"><strong class="text-slate-800 block">${fmtInt(r4TotU)} unit</strong><span class="text-slate-500">${fmtRpShort(r4TotRp)}</span></span>
-          </div>
+          <div><span class="text-slate-500 block">Roda 2</span><strong class="text-amber-700 text-xs">${fmtInt(r2TotU)} unit (${fmtRpShort(r2TotRp)})</strong></div>
+          <div><span class="text-slate-500 block">Roda 4</span><strong class="text-[#0E2A63] text-xs">${fmtInt(r4TotU)} unit (${fmtRpShort(r4TotRp)})</strong></div>
         `;
+      }
+
+      // 4 Kartu KPI Realisasi PAD di Ringkasan Eksekutif (Sinkron Otomatis dengan Sub Menu Realisasi PAD)
+      const padExecRows = state.realisasiPad || [];
+      const padExecTotTarget = padExecRows.reduce((a, r) => a + (Number(r.target) || 0), 0);
+      const padExecTotReal = padExecRows.reduce((a, r) => a + (Number(r.realisasi) || 0), 0);
+      const padExecTotSisa = padExecTotReal - padExecTotTarget;
+      const padExecTotPct = padExecTotTarget > 0 ? (padExecTotReal / padExecTotTarget) * 100 : 0;
+      const padExecTotSisaPct = padExecTotTarget > 0 ? (padExecTotSisa / padExecTotTarget) * 100 : 0;
+      const padExecTercapai = padExecRows.filter(r => r.target > 0 && r.realisasi >= r.target).length;
+
+      const elExecPadTarget = document.getElementById('exec-pad-kpi-target');
+      if (elExecPadTarget) {
+        elExecPadTarget.textContent = fmtRp(padExecTotTarget);
+        document.getElementById('exec-pad-kpi-target-full').textContent = fmtRpShort(padExecTotTarget);
+        document.getElementById('exec-pad-kpi-realisasi').textContent = fmtRp(padExecTotReal);
+        document.getElementById('exec-pad-kpi-realisasi-full').textContent = fmtRpShort(padExecTotReal);
+        const elExecPadSisa = document.getElementById('exec-pad-kpi-sisa');
+        elExecPadSisa.textContent = fmtRp(padExecTotSisa);
+        elExecPadSisa.className = `text-base sm:text-lg font-extrabold tracking-tight tabular-nums mt-1 break-words ${padExecTotSisa >= 0 ? 'text-emerald-700' : 'text-red-700'}`;
+        document.getElementById('exec-pad-kpi-sisa-pct').textContent = `${padExecTotSisa >= 0 ? '+' : ''}${fmtPct(padExecTotSisaPct)} (${fmtRpShort(padExecTotSisa)})`;
+        document.getElementById('exec-pad-kpi-pct').textContent = fmtPct(padExecTotPct);
+        document.getElementById('exec-pad-kpi-bar').style.width = `${Math.min(100, Math.max(0, padExecTotPct)).toFixed(1)}%`;
+        document.getElementById('exec-pad-kpi-bar-lbl').textContent = `${padExecTercapai} dari ${padExecRows.length} komponen mencapai target`;
       }
 
       // Grafik Target vs Realisasi PAD & Progres Capaian PAD (%) — Agregat Provinsi
@@ -4394,13 +4441,13 @@
       const tercapai = rows.filter(r => r.target > 0 && r.realisasi >= r.target).length;
 
       document.getElementById('pad-excel-status').textContent = `Sumber aktif: ${state.realisasiPadSourceFile}`;
-      document.getElementById('pad-kpi-target').textContent = fmtRpShort(totTarget);
-      document.getElementById('pad-kpi-target-full').textContent = fmtRp(totTarget);
-      document.getElementById('pad-kpi-realisasi').textContent = fmtRpShort(totReal);
-      document.getElementById('pad-kpi-realisasi-full').textContent = fmtRp(totReal);
-      document.getElementById('pad-kpi-sisa').textContent = fmtRpShort(totSisa);
-      document.getElementById('pad-kpi-sisa').className = `text-xl font-extrabold tabular-nums mt-1 ${totSisa >= 0 ? 'text-emerald-700' : 'text-red-700'}`;
-      document.getElementById('pad-kpi-sisa-pct').textContent = `${totSisa >= 0 ? '+' : ''}${fmtPct(totSisaPct)}`;
+      document.getElementById('pad-kpi-target').textContent = fmtRp(totTarget);
+      document.getElementById('pad-kpi-target-full').textContent = fmtRpShort(totTarget);
+      document.getElementById('pad-kpi-realisasi').textContent = fmtRp(totReal);
+      document.getElementById('pad-kpi-realisasi-full').textContent = fmtRpShort(totReal);
+      document.getElementById('pad-kpi-sisa').textContent = fmtRp(totSisa);
+      document.getElementById('pad-kpi-sisa').className = `text-base sm:text-lg font-extrabold tracking-tight tabular-nums mt-1 break-words ${totSisa >= 0 ? 'text-emerald-700' : 'text-red-700'}`;
+      document.getElementById('pad-kpi-sisa-pct').textContent = `${totSisa >= 0 ? '+' : ''}${fmtPct(totSisaPct)} (${fmtRpShort(totSisa)})`;
       document.getElementById('pad-kpi-pct').textContent = fmtPct(totPct);
       document.getElementById('pad-kpi-bar').style.width = `${Math.min(100, Math.max(0, totPct)).toFixed(1)}%`;
       document.getElementById('pad-kpi-bar-lbl').textContent = `${tercapai} dari ${rows.length} komponen mencapai target`;
