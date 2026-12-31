@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGIAD — BAPENDA Provinsi Gorontalo</title>
+  <title>SiGIS PAD — Sistem Informasi Gerakan Intensifikasi dan Sinergi Pendapatan Daerah | BAPENDA Provinsi Gorontalo</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -47,7 +47,7 @@
     }
     /*]]>*/
   </style>
-  <b:skin><![CDATA[/* SIGIAD Blogger Skin */]]></b:skin>
+  <b:skin><![CDATA[/* SiGIS PAD Blogger Skin */]]></b:skin>
 </head>
 <body class="min-h-screen antialiased">
 
@@ -87,8 +87,9 @@
             </defs>
           </svg>
         </div>
-        <h1 class="text-xl font-extrabold tracking-tight">SIGIAD</h1>
-        <p class="text-xs font-bold text-blue-200 tracking-wide uppercase mt-0.5">BADAN PENDAPATAN DAERAH</p>
+        <h1 class="text-xl font-extrabold tracking-tight">SiGIS PAD</h1>
+        <p class="text-[11px] font-semibold text-blue-100 mt-0.5 leading-snug">Sistem Informasi Gerakan Intensifikasi dan Sinergi Pendapatan Daerah</p>
+        <p class="text-xs font-bold text-blue-200 tracking-wide uppercase mt-1">BADAN PENDAPATAN DAERAH</p>
         <p class="text-xs font-extrabold text-white tracking-wide uppercase">PROVINSI GORONTALO</p>
         <p class="text-[11px] italic text-amber-300 font-semibold mt-1">Transformasi Pendapatan, Kemandirian Daerah</p>
       </div>
@@ -117,7 +118,7 @@
         <button id="btn-login-submit" type="submit"
                 class="w-full py-3 rounded-xl bg-[#0E2A63] hover:bg-[#163B82] text-white text-sm font-extrabold shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2 transition">
           <i data-lucide="log-in" class="w-4 h-4"></i>
-          <span>Masuk ke SIGIAD</span>
+          <span>Masuk ke SiGIS PAD</span>
         </button>
 
         <button type="button" onclick="closeLoginScreen()"
@@ -128,7 +129,7 @@
       </form>
 
       <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 text-center text-[11px] font-semibold text-slate-500">
-        SIGIAD • Badan Pendapatan Daerah Provinsi Gorontalo
+        SiGIS PAD • Badan Pendapatan Daerah Provinsi Gorontalo
       </div>
     </div>
   </div>
@@ -282,7 +283,7 @@
       </nav>
 
       <div class="p-3 border-t border-white/10 text-[10px] text-blue-200/80 text-center">
-        SIGIAD v2.6 • Gorontalo
+        SiGIS PAD v2.6 • Gorontalo
       </div>
     </aside>
 
@@ -324,7 +325,8 @@
               </svg>
             </div>
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#0E2A63] leading-tight">DASHBOARD SIGIAD</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0E2A63] leading-tight">DASHBOARD SiGIS PAD</h2>
+              <div class="text-[11px] font-semibold text-slate-600 leading-tight mt-0.5">Sistem Informasi Gerakan Intensifikasi dan Sinergi Pendapatan Daerah</div>
               <div class="flex flex-wrap items-center gap-2 mt-0.5">
                 <span class="text-[11px] font-bold text-[#0E2A63]">BAPENDA PROVINSI GORONTALO</span>
                 <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-[#0E2A63] text-amber-300 text-[10px] font-bold italic">
@@ -398,7 +400,7 @@
             <button id="btn-hdr-login" type="button" onclick="openLoginScreen()"
                     class="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0E2A63] hover:bg-[#163B82] text-white text-xs font-extrabold shadow-md shadow-blue-900/20 transition cursor-pointer">
               <i data-lucide="log-in" class="w-4 h-4 text-amber-300"></i>
-              <span>Masuk ke SIGIAD</span>
+              <span>Masuk ke SiGIS PAD</span>
             </button>
 
             <!-- Akun & Logout (Mode Admin Setelah Login) -->
@@ -452,66 +454,168 @@
 
           <!-- 4 Kartu KPI Progres Realisasi PAD (Sinkron Otomatis dengan Sub Menu Realisasi PAD) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-              <div class="text-xs font-bold text-slate-500">Total Target PAD</div>
-              <div id="exec-pad-kpi-target" class="text-base sm:text-lg font-extrabold tracking-tight text-[#0E2A63] tabular-nums mt-1 break-words">Rp0</div>
-              <div id="exec-pad-kpi-target-full" class="text-[11px] font-semibold text-slate-500 tabular-nums">Rp0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
-              <div class="text-xs font-bold text-slate-500">Total Realisasi PAD</div>
-              <div id="exec-pad-kpi-realisasi" class="text-base sm:text-lg font-extrabold tracking-tight text-emerald-700 tabular-nums mt-1 break-words">Rp0</div>
-              <div id="exec-pad-kpi-realisasi-full" class="text-[11px] font-semibold text-emerald-600 tabular-nums">Rp0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
-              <div class="text-xs font-bold text-slate-500">Sisa / Lebih Target</div>
-              <div id="exec-pad-kpi-sisa" class="text-base sm:text-lg font-extrabold tracking-tight text-amber-700 tabular-nums mt-1 break-words">Rp0</div>
-              <div id="exec-pad-kpi-sisa-pct" class="text-[11px] font-bold text-amber-600">0,00%</div>
-            </div>
-            <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-500">Progres Capaian PAD</span>
-                <span id="exec-pad-kpi-pct" class="text-lg font-extrabold text-blue-700 tabular-nums">0,00%</span>
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-sky-500/20 bg-gradient-to-br from-[#06B6D4] via-[#0EA5E9] to-[#0284C7] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Target PAD</div>
+                  <div id="exec-pad-kpi-target" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="target" class="w-5 h-5"></i>
+                </span>
               </div>
-              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mt-3 border border-slate-200">
-                <div id="exec-pad-kpi-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                <span>Ringkasan</span>
+                <span id="exec-pad-kpi-target-full" class="font-bold text-white">Rp0</span>
               </div>
-              <div id="exec-pad-kpi-bar-lbl" class="text-[11px] font-semibold text-slate-500 mt-1.5">0 dari 0 komponen mencapai target</div>
+            </div>
+
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-emerald-500/20 bg-gradient-to-br from-[#10B981] via-[#22C55E] to-[#16A34A] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Realisasi PAD</div>
+                  <div id="exec-pad-kpi-realisasi" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                <span>Ringkasan</span>
+                <span id="exec-pad-kpi-realisasi-full" class="font-bold text-white">Rp0</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-amber-500/20 bg-gradient-to-br from-[#F59E0B] via-[#FB923C] to-[#EA580C] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Sisa / Lebih Target</div>
+                  <div id="exec-pad-kpi-sisa" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="wallet" class="w-5 h-5"></i>
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                <span>Selisih</span>
+                <span id="exec-pad-kpi-sisa-pct" class="font-bold text-white">0,00%</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-rose-500/20 bg-gradient-to-br from-[#FB7185] via-[#F43F5E] to-[#F97316] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Progres Capaian PAD</div>
+                  <div id="exec-pad-kpi-pct" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white tabular-nums mt-0.5">0,00%</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </span>
+              </div>
+              <div class="mt-2.5">
+                <div class="w-full h-2 bg-white/25 rounded-full overflow-hidden">
+                  <div id="exec-pad-kpi-bar" class="h-full bg-white rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="mt-2">
+                  <span id="exec-pad-kpi-bar-lbl" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold text-white">0 dari 0 komponen mencapai target</span>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- 4 Kartu KPI Utama -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-500">Total Kendaraan Belum Bayar</span>
-                <span class="p-2 rounded-xl bg-blue-50 text-blue-700"><i data-lucide="car-front" class="w-4 h-4"></i></span>
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-blue-700/20 bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#1D4ED8] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Kendaraan Belum Bayar</div>
+                  <div id="kpi-unit" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white tabular-nums mt-1">0</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="car-front" class="w-5 h-5"></i>
+                </span>
               </div>
-              <div id="kpi-unit" class="text-2xl font-extrabold text-[#0E2A63] tabular-nums mt-2">0</div>
-              <div id="kpi-unit-sub" class="text-[11px] font-semibold text-slate-500 mt-0.5">Seluruh 6 Kab/Kota</div>
+              <div class="mt-3 pt-2.5 border-t border-white/25 text-[11px] font-semibold text-white/90">
+                <span id="kpi-unit-sub">Seluruh 6 Kab/Kota</span>
+              </div>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-500">Total Pokok PKB</span>
-                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-700"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-teal-600/20 bg-gradient-to-br from-[#0D9488] via-[#14B8A6] to-[#0F766E] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Pokok PKB</div>
+                  <div id="kpi-pokok" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="wallet" class="w-5 h-5"></i>
+                </span>
               </div>
-              <div id="kpi-pokok" class="text-base sm:text-lg font-extrabold tracking-tight text-emerald-700 tabular-nums mt-2 break-words">Rp0</div>
-              <div id="kpi-pokok-full" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Rp0</div>
+              <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                <span>Ringkasan</span>
+                <span id="kpi-pokok-full" class="font-bold text-white">Rp0</span>
+              </div>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-500">Total Denda PKB</span>
-                <span class="p-2 rounded-xl bg-amber-50 text-amber-700"><i data-lucide="receipt" class="w-4 h-4"></i></span>
+
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-amber-600/20 bg-gradient-to-br from-[#D97706] via-[#F59E0B] to-[#B45309] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Denda PKB</div>
+                  <div id="kpi-denda" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="receipt" class="w-5 h-5"></i>
+                </span>
               </div>
-              <div id="kpi-denda" class="text-base sm:text-lg font-extrabold tracking-tight text-amber-700 tabular-nums mt-2 break-words">Rp0</div>
-              <div id="kpi-denda-full" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Rp0</div>
+              <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                <span>Ringkasan</span>
+                <span id="kpi-denda-full" class="font-bold text-white">Rp0</span>
+              </div>
             </div>
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-500">Total Potensi (Pokok + Denda)</span>
-                <span class="p-2 rounded-xl bg-purple-50 text-purple-700"><i data-lucide="coins" class="w-4 h-4"></i></span>
+
+            <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-purple-600/20 bg-gradient-to-br from-[#7C3AED] via-[#8B5CF6] to-[#6D28D9] flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Potensi (Pokok + Denda)</div>
+                  <div id="kpi-total" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                  <i data-lucide="coins" class="w-5 h-5"></i>
+                </span>
               </div>
-              <div id="kpi-total" class="text-base sm:text-lg font-extrabold tracking-tight text-purple-700 tabular-nums mt-2 break-words">Rp0</div>
-              <div id="kpi-total-full" class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Rp0</div>
+              <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                <span>Ringkasan</span>
+                <span id="kpi-total-full" class="font-bold text-white">Rp0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 Grafik Realisasi PAD (Agregat Provinsi — Otomatis Sinkron dengan Data Realisasi PAD) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span>Grafik Target vs Realisasi PAD</span>
+                  <span id="exec-pad-scope-badge" class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-amber-200">Provinsi</span>
+                </span>
+                <div class="flex items-center gap-1 bg-white/10 p-0.5 rounded-lg text-[10px]">
+                  <button type="button" id="btn-exec-pad-scale-log" onclick="setPadChartScale('log')"
+                          class="px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition">Detail (Log)</button>
+                  <button type="button" id="btn-exec-pad-scale-linear" onclick="setPadChartScale('linear')"
+                          class="px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition">Linear (M)</button>
+                </div>
+              </div>
+              <div class="p-4 h-72"><canvas id="chart-exec-pad-bar"></canvas></div>
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="activity" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+                  <span>Chart Progres Capaian Realisasi PAD (%)</span>
+                </span>
+                <span id="exec-pad-prog-badge" class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-amber-200">Provinsi</span>
+              </div>
+              <div class="p-4 h-72"><canvas id="chart-exec-pad-progress"></canvas></div>
             </div>
           </div>
 
@@ -563,36 +667,6 @@
               </div>
               <div class="p-4 h-64 flex-1"><canvas id="chart-exec-r2r4"></canvas></div>
               <div id="exec-r2r4-footer" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 grid grid-cols-2 gap-2 text-[11px] tabular-nums"></div>
-            </div>
-          </div>
-
-          <!-- 2 Grafik Realisasi PAD (Agregat Provinsi — Otomatis Sinkron dengan Data Realisasi PAD) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-300 shrink-0"></i>
-                  <span>Grafik Target vs Realisasi PAD</span>
-                  <span id="exec-pad-scope-badge" class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-amber-200">Provinsi</span>
-                </span>
-                <div class="flex items-center gap-1 bg-white/10 p-0.5 rounded-lg text-[10px]">
-                  <button type="button" id="btn-exec-pad-scale-log" onclick="setPadChartScale('log')"
-                          class="px-2 py-1 rounded-md bg-amber-400 text-[#0E2A63] font-extrabold transition">Detail (Log)</button>
-                  <button type="button" id="btn-exec-pad-scale-linear" onclick="setPadChartScale('linear')"
-                          class="px-2 py-1 rounded-md text-blue-100 hover:bg-white/10 font-bold transition">Linear (M)</button>
-                </div>
-              </div>
-              <div class="p-4 h-72"><canvas id="chart-exec-pad-bar"></canvas></div>
-            </div>
-            <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-              <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex flex-wrap items-center justify-between gap-2">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="activity" class="w-4 h-4 text-emerald-300 shrink-0"></i>
-                  <span>Chart Progres Capaian Realisasi PAD (%)</span>
-                </span>
-                <span id="exec-pad-prog-badge" class="px-2 py-0.5 rounded-md bg-white/15 text-[10px] font-bold text-amber-200">Provinsi</span>
-              </div>
-              <div class="p-4 h-72"><canvas id="chart-exec-pad-progress"></canvas></div>
             </div>
           </div>
 
@@ -1429,30 +1503,72 @@
 
             <!-- 4 Kartu KPI Progres Realisasi PAD -->
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-                <div class="text-xs font-bold text-slate-500">Total Target PAD</div>
-                <div id="pad-kpi-target" class="text-base sm:text-lg font-extrabold tracking-tight text-[#0E2A63] tabular-nums mt-1 break-words">Rp0</div>
-                <div id="pad-kpi-target-full" class="text-[11px] font-semibold text-slate-500 tabular-nums">Rp0</div>
-              </div>
-              <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
-                <div class="text-xs font-bold text-slate-500">Total Realisasi PAD</div>
-                <div id="pad-kpi-realisasi" class="text-base sm:text-lg font-extrabold tracking-tight text-emerald-700 tabular-nums mt-1 break-words">Rp0</div>
-                <div id="pad-kpi-realisasi-full" class="text-[11px] font-semibold text-emerald-600 tabular-nums">Rp0</div>
-              </div>
-              <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
-                <div class="text-xs font-bold text-slate-500">Sisa / Lebih Target</div>
-                <div id="pad-kpi-sisa" class="text-base sm:text-lg font-extrabold tracking-tight text-amber-700 tabular-nums mt-1 break-words">Rp0</div>
-                <div id="pad-kpi-sisa-pct" class="text-[11px] font-bold text-amber-600">0,00%</div>
-              </div>
-              <div class="bg-white rounded-2xl p-4 border border-blue-200 shadow-sm">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-slate-500">Progres Capaian PAD</span>
-                  <span id="pad-kpi-pct" class="text-lg font-extrabold text-blue-700 tabular-nums">0,00%</span>
+              <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-sky-500/20 bg-gradient-to-br from-[#06B6D4] via-[#0EA5E9] to-[#0284C7] flex flex-col justify-between transition hover:-translate-y-0.5">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Target PAD</div>
+                    <div id="pad-kpi-target" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                  </div>
+                  <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                    <i data-lucide="target" class="w-5 h-5"></i>
+                  </span>
                 </div>
-                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mt-3 border border-slate-200">
-                  <div id="pad-kpi-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                  <span>Ringkasan</span>
+                  <span id="pad-kpi-target-full" class="font-bold text-white">Rp0</span>
                 </div>
-                <div id="pad-kpi-bar-lbl" class="text-[11px] font-semibold text-slate-500 mt-1.5">0 dari 0 komponen PAD</div>
+              </div>
+
+              <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-emerald-500/20 bg-gradient-to-br from-[#10B981] via-[#22C55E] to-[#16A34A] flex flex-col justify-between transition hover:-translate-y-0.5">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Total Realisasi PAD</div>
+                    <div id="pad-kpi-realisasi" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                  </div>
+                  <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                  </span>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                  <span>Ringkasan</span>
+                  <span id="pad-kpi-realisasi-full" class="font-bold text-white">Rp0</span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-amber-500/20 bg-gradient-to-br from-[#F59E0B] via-[#FB923C] to-[#EA580C] flex flex-col justify-between transition hover:-translate-y-0.5">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Sisa / Lebih Target</div>
+                    <div id="pad-kpi-sisa" class="text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words">Rp0</div>
+                  </div>
+                  <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                  </span>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-[11px] font-semibold text-white/90 tabular-nums">
+                  <span>Selisih</span>
+                  <span id="pad-kpi-sisa-pct" class="font-bold text-white">0,00%</span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg shadow-rose-500/20 bg-gradient-to-br from-[#FB7185] via-[#F43F5E] to-[#F97316] flex flex-col justify-between transition hover:-translate-y-0.5">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-white/90">Progres Capaian PAD</div>
+                    <div id="pad-kpi-pct" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white tabular-nums mt-0.5">0,00%</div>
+                  </div>
+                  <span class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-white shadow-inner">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                  </span>
+                </div>
+                <div class="mt-2.5">
+                  <div class="w-full h-2 bg-white/25 rounded-full overflow-hidden">
+                    <div id="pad-kpi-bar" class="h-full bg-white rounded-full transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                  <div class="mt-2">
+                    <span id="pad-kpi-bar-lbl" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold text-white">0 dari 0 komponen PAD</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1681,7 +1797,7 @@
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="panel-header-navy px-4 py-3 text-white font-bold text-sm flex items-center gap-2">
               <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
-              <span>Pusat Cetak &amp; Unduh Laporan SIGIAD (PDF &amp; Excel)</span>
+              <span>Pusat Cetak &amp; Unduh Laporan SiGIS PAD (PDF &amp; Excel)</span>
             </div>
             <div class="p-5 space-y-4">
               <div>
@@ -1809,7 +1925,7 @@
     //<![CDATA[
     // ==================== KONFIGURASI BACKEND ====================
     const IS_PREVIEW = false; // Ubah ke false jika sudah deploy Code.gs ke Google Apps Script
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxigXsVhioaCBjV_lo8unyEC5P9ocB6FlBYbtf4koFdJv2zV-PfeafYzEAEgoI1Om-ehA/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxiZd9uKs7CmnazDOCO5JOvKGwjPIzedRx7HnxxBv-_Q_tzMI0f_AImUUJEf4g7uoXKAQ/exec';
     const LOCAL_STORAGE_KEY = 'SITAGIH_BAPENDA_GTLO_V26';
 
     const WILAYAH_ORDER = [
@@ -2319,7 +2435,7 @@
     }
 
     function resetLocalStorageData() {
-      localStorage.removeItem(LOCAL_STORAGE_KEY);
+      try { localStorage.removeItem(LOCAL_STORAGE_KEY); } catch (err) {}
       state.cutoffTanggal = getTodayIsoDate();
       state.kategori = buildInitialKategori();
       state.kecamatan = buildInitialKecamatan();
@@ -2489,7 +2605,7 @@
       } else {
         pendingAuthAction = fn;
         openLoginScreen();
-        showToast('Silakan masuk ke SIGIAD untuk mengelola data.', 'info');
+        showToast('Silakan masuk ke SiGIS PAD untuk mengelola data.', 'info');
       }
     }
 
@@ -2524,7 +2640,7 @@
       btn.innerHTML = '<span>Memverifikasi...</span>';
       const resp = await gasCall('login', { username: 'bapendaprov', password: pass });
       btn.disabled = false;
-      btn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i><span>Masuk ke SIGIAD</span>';
+      btn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i><span>Masuk ke SiGIS PAD</span>';
       if (window.lucide) lucide.createIcons();
 
       if (resp && resp.success) {
@@ -2578,7 +2694,7 @@
 
       startPadTickerClock();
       if (window.lucide) lucide.createIcons();
-      showToast('Selamat datang di Dashboard SIGIAD BAPENDA Provinsi Gorontalo.', 'success');
+      showToast('Selamat datang di Dashboard SiGIS PAD BAPENDA Provinsi Gorontalo.', 'success');
     }
 
     function handleLogout() {
@@ -3435,7 +3551,7 @@
         document.getElementById('exec-pad-kpi-realisasi-full').textContent = fmtRpShort(padExecTotReal);
         const elExecPadSisa = document.getElementById('exec-pad-kpi-sisa');
         elExecPadSisa.textContent = fmtRp(padExecTotSisa);
-        elExecPadSisa.className = `text-base sm:text-lg font-extrabold tracking-tight tabular-nums mt-1 break-words ${padExecTotSisa >= 0 ? 'text-emerald-700' : 'text-red-700'}`;
+        elExecPadSisa.className = 'text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words';
         document.getElementById('exec-pad-kpi-sisa-pct').textContent = `${padExecTotSisa >= 0 ? '+' : ''}${fmtPct(padExecTotSisaPct)} (${fmtRpShort(padExecTotSisa)})`;
         document.getElementById('exec-pad-kpi-pct').textContent = fmtPct(padExecTotPct);
         document.getElementById('exec-pad-kpi-bar').style.width = `${Math.min(100, Math.max(0, padExecTotPct)).toFixed(1)}%`;
@@ -4446,7 +4562,7 @@
       document.getElementById('pad-kpi-realisasi').textContent = fmtRp(totReal);
       document.getElementById('pad-kpi-realisasi-full').textContent = fmtRpShort(totReal);
       document.getElementById('pad-kpi-sisa').textContent = fmtRp(totSisa);
-      document.getElementById('pad-kpi-sisa').className = `text-base sm:text-lg font-extrabold tracking-tight tabular-nums mt-1 break-words ${totSisa >= 0 ? 'text-emerald-700' : 'text-red-700'}`;
+      document.getElementById('pad-kpi-sisa').className = 'text-base sm:text-lg font-extrabold tracking-tight text-white tabular-nums mt-1 break-words';
       document.getElementById('pad-kpi-sisa-pct').textContent = `${totSisa >= 0 ? '+' : ''}${fmtPct(totSisaPct)} (${fmtRpShort(totSisa)})`;
       document.getElementById('pad-kpi-pct').textContent = fmtPct(totPct);
       document.getElementById('pad-kpi-bar').style.width = `${Math.min(100, Math.max(0, totPct)).toFixed(1)}%`;
@@ -6042,7 +6158,7 @@
 
       doc.setFontSize(14);
       doc.setTextColor(14, 42, 99);
-      doc.text('LAPORAN SIGIAD — BAPENDA PROVINSI GORONTALO', 40, y);
+      doc.text('LAPORAN SiGIS PAD — SISTEM INFORMASI GERAKAN INTENSIFIKASI DAN SINERGI PENDAPATAN DAERAH', 40, y);
       doc.setFontSize(9);
       doc.setTextColor(100);
       doc.text(`Dicetak pada: ${nowStr} | Cut-Off: ${formatTanggalIndo(state.cutoffTanggal)}`, 40, y + 15);
@@ -6194,7 +6310,7 @@
         );
       }
 
-      doc.save(`Laporan_SIGIAD_${scope}_2026.pdf`);
+      doc.save(`Laporan_SiGIS_PAD_${scope}_2026.pdf`);
       showToast('Laporan PDF berhasil diunduh.', 'success');
     }
 
@@ -6279,19 +6395,27 @@
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(opData), 'Realisasi_Opsen_Pajak');
       }
 
-      XLSX.writeFile(wb, `Laporan_SIGIAD_${scope}_2026.xlsx`);
+      XLSX.writeFile(wb, `Laporan_SiGIS_PAD_${scope}_2026.xlsx`);
       showToast('File Excel (.xlsx) berhasil diunduh.', 'success');
     }
 
     // ==================== INISIALISASI APLIKASI ====================
-    window.onload = function () {
-      loadLocalState();
-      applyCustomLogo();
-      state.cutoffTanggal = getTodayIsoDate();
-      syncCutoffDateUI(state.cutoffTanggal);
-      applyAuthUI();
-      switchView('dashboard');
-      startPadTickerClock();
+    let appInitialized = false;
+
+    function initApp() {
+      if (appInitialized) return;
+      appInitialized = true;
+      try {
+        loadLocalState();
+        applyCustomLogo();
+        state.cutoffTanggal = getTodayIsoDate();
+        syncCutoffDateUI(state.cutoffTanggal);
+        applyAuthUI();
+        switchView('dashboard');
+        startPadTickerClock();
+      } catch (err) {
+        console.error('Kesalahan inisialisasi SiGIS PAD:', err);
+      }
 
       // Sinkronisasi otomatis data terbaru dari Google Sheets saat mode deploy online
       if (!IS_PREVIEW) {
@@ -6320,6 +6444,17 @@
       });
 
       if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+    window.onload = function () {
+      initApp();
+      try {
+        renderAll();
+        if (window.lucide) lucide.createIcons();
+      } catch (err) {
+        console.error('Kesalahan render ulang SiGIS PAD:', err);
+      }
     };
     //]]>
   </script>
